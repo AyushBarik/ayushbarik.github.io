@@ -1,5 +1,6 @@
 # Rebuilds data/citations.json once a day (and on demand from the Actions tab) and commits it
-# when the numbers change, which redeploys the GitHub Pages site.
+# when the numbers change, which redeploys the GitHub Pages site. The same numbers (and the
+# "as of" month) are then written into the CV, and its PDF is rebuilt when they changed.
 #
 # Google Scholar is included when the repository secret SERPAPI_KEY is set
 # (Settings > Secrets and variables > Actions). Without it, only Semantic Scholar and OpenAlex
@@ -33,14 +34,37 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python3 scripts/update_citations.py
 
+      - name: Write the numbers into the CV
+        id: cv
+        run: |
+          python3 scripts/update_cv.py
+          if git diff --quiet -- cv/Ayush_Barik_CV.tex; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # LaTeX is only installed on days the CV actually changed.
+      - name: Rebuild the CV PDF
+        if: steps.cv.outputs.changed == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
+          mkdir -p "$RUNNER_TEMP/cv"
+          for pass in 1 2; do
+            pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$RUNNER_TEMP/cv" cv/Ayush_Barik_CV.tex
+          done
+          cp "$RUNNER_TEMP/cv/Ayush_Barik_CV.pdf" assets/Ayush_Barik_CV.pdf
+
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/citations.json && git ls-files --error-unmatch data/citations.json >/dev/null 2>&1; then
+          git add data/citations.json cv/Ayush_Barik_CV.tex assets/Ayush_Barik_CV.pdf
+          if git diff --cached --quiet; then
             echo "No change."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
-          git add data/citations.json
           git commit -m "Update citation counts"
           git push
