@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-27",
+ "updated": "2026-11-28",
  "sources": [
   "gs",
   "s2",
@@ -11,6 +11,12 @@
   "i10": 1
  },
  "papers": {
+  "paper6": {
+   "gs": 0,
+   "s2": 0,
+   "oa": 0,
+   "combined": 0
+  },
   "paper4": {
    "gs": 0,
    "s2": 1,
@@ -24,31 +30,33 @@
    "combined": 3
   },
   "paper2": {
-   "gs": 2,
+   "gs": 3,
    "s2": 6,
    "oa": 4,
    "combined": 6
   },
   "paper1": {
-   "gs": 18,
+   "gs": 19,
    "s2": 34,
    "oa": 36,
    "combined": 46
   }
  },
  "gs_profile": {
-  "citations": 22,
+  "citations": 24,
   "h": 2,
   "i10": 1
  },
  "gs_cited_by": {
+  "paper6": 0,
   "paper4": 0,
   "paper3": 2,
-  "paper2": 2,
-  "paper1": 18
+  "paper2": 3,
+  "paper1": 19
  },
  "lists": {
   "s2": {
+   "paper6": [],
    "paper4": [
     {
      "title": "Reflex: Fast Robot Policy Serving by Reusing and Correcting Past Actions",
@@ -274,6 +282,7 @@
    ]
   },
   "oa": {
+   "paper6": [],
    "paper4": [
     {
      "title": "Reflex: Fast Robot Policy Serving by Reusing and Correcting Past Actions",
@@ -452,6 +461,7 @@
    ]
   },
   "gs": {
+   "paper6": [],
    "paper4": [],
    "paper3": [
     {
@@ -467,6 +477,11 @@
    ],
    "paper2": [
     {
+     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
+     "arxiv": "2611.31471",
+     "doi": null
+    },
+    {
      "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
      "arxiv": "2611.05451",
      "doi": null
@@ -478,6 +493,11 @@
     }
    ],
    "paper1": [
+    {
+     "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
+     "arxiv": "2611.30017",
+     "doi": null
+    },
     {
      "title": "Language models can notice an impossible engineering problem yet still report it as solved",
      "arxiv": "2610.06668",
