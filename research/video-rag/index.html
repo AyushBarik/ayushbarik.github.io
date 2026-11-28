@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Efficient Video Retrieval Augmented Generation via Token Allocation</title>
-  <meta name="description" content="This paper introduces Lembas, a plug-and-play method that makes long-video understanding with vision-language models (VLMs) more accurate for the same compute. Video retrieval-augmented generation (RAG) systems choose which frames and subtitles to give the model, but they do not ask how much...">
+  <title>Lembas: Efficient Video Retrieval Augmented Generation via Token Allocation</title>
+  <meta name="description" content="Lembas is a plug-and-play method that makes long-video understanding with vision-language models more accurate for the same compute, by deciding how many tokens each retrieved frame and subtitle is worth.">
   <meta name="keywords" content="Lembas, video RAG, retrieval-augmented generation, long video understanding, vision-language models, VLM, token allocation, token budget, multi-turn video QA">
   <link rel="canonical" href="https://ayushbarik.github.io/research/video-rag/">
 
@@ -20,10 +20,11 @@
 
   <!-- Link previews -->
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Efficient Video Retrieval Augmented Generation via Token Allocation">
-  <meta property="og:description" content="This paper introduces Lembas, a plug-and-play method that makes long-video understanding with vision-language models (VLMs) more accurate for the same compute. Video retrieval-augmented generation (RAG) systems choose which frames and subtitles to give the model, but they do not ask how much...">
+  <meta property="og:title" content="Lembas: Efficient Video Retrieval Augmented Generation via Token Allocation">
+  <meta property="og:description" content="Video RAG systems choose which frames to show a VLM. Lembas also decides how many tokens each one is worth: up to 7.2 points more accurate at comparable compute.">
   <meta property="og:url" content="https://ayushbarik.github.io/research/video-rag/">
-  <meta property="og:image" content="https://ayushbarik.github.io/assets/video-token-allocation.png">
+  <meta property="og:image" content="https://ayushbarik.github.io/research/video-rag/media/lembas-overview-poster.jpg">
+  <meta property="og:video" content="https://ayushbarik.github.io/research/video-rag/media/lembas-overview.mp4">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -34,37 +35,35 @@
   "name": "Efficient Video Retrieval Augmented Generation via Token Allocation",
   "url": "https://ayushbarik.github.io/research/video-rag/",
   "author": [
-    {
-      "@type": "Person",
-      "name": "Ayush Barik"
-    },
-    {
-      "@type": "Person",
-      "name": "Fan Lai"
-    },
-    {
-      "@type": "Person",
-      "name": "Francis Yan"
-    }
+    {"@type": "Person", "name": "Ayush Barik"},
+    {"@type": "Person", "name": "Fan Lai"},
+    {"@type": "Person", "name": "Francis Yan"}
   ],
   "datePublished": "2026-11-24",
   "abstract": "Efficient long-video understanding requires identifying relevant evidence while minimizing the tokens processed by vision-language models (VLMs). Existing video retrieval-augmented generation (RAG) methods rely on frame selection and token compression, but overlook how much each additional token is worth. We introduce Lembas, a plug-and-play framework that formulates video RAG as a token allocation problem over frames and subtitles under a shared budget. Our key insight is that the value of a token diminishes within each item and decreases further as similar evidence receives more tokens. Lembas captures both effects in a single objective and solves it with an efficient iterative water-filling algorithm that has a provable convergence guarantee. For multi-turn conversations, Lembas reuses the tokens processed in earlier turns and refines relevance with the VLM's attention at no extra cost. Our evaluations show that Lembas improves accuracy by up to 7.2 percentage points over state-of-the-art baselines at comparable compute. On multi-turn video understanding, Lembas achieves up to 1.5 percentage points higher accuracy with 1.7-17.3x fewer TFLOPs.",
   "keywords": "Lembas, video RAG, retrieval-augmented generation, long video understanding, vision-language models, VLM, token allocation, token budget, multi-turn video QA",
   "sameAs": [
     "https://arxiv.org/abs/2611.32938",
-    "https://www.semanticscholar.org/paper/e02603ed05340203152d1d54a45e0154a9cde486"
+    "https://www.semanticscholar.org/paper/e02603ed05340203152d1d54a45e0154a9cde486",
+    "https://scholar.google.com/citations?view_op=view_citation&hl=en&user=4lZA3SUAAAAJ&citation_for_view=4lZA3SUAAAAJ:2osOgNQ5qMEC",
+    "https://openalex.org/works/W7239875209"
   ],
-  "image": "https://ayushbarik.github.io/assets/video-token-allocation.png"
+  "image": "https://ayushbarik.github.io/research/video-rag/media/lembas-overview-poster.jpg"
 }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <link rel="stylesheet" href="../../css/styles.css?v=34">
+  <link rel="stylesheet" href="lembas.css?v=1">
   <link rel="icon" href="../../assets/favicon_io/favicon.ico" type="image/x-icon">
   <link rel="icon" href="../../assets/favicon_io/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="../../assets/favicon_io/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../../assets/favicon_io/apple-touch-icon.png">
 </head>
-<body>
+<body class="lembas-page">
 
   <header class="top-nav">
     <div class="nav-container">
@@ -82,39 +81,301 @@
     </div>
   </header>
 
-  <main class="full-width-section paper-page">
-    <article>
-      <h1>Efficient Video Retrieval Augmented Generation via Token Allocation</h1>
-      <p class="paper-venue">Preprint, under review</p>
-      <p class="paper-authors"><strong>Ayush Barik<sup>1</sup></strong>, Fan Lai<sup>1&dagger;</sup>, Francis Yan<sup>1&dagger;</sup></p>
-      <p class="paper-affiliations"><sup>1</sup>University of Illinois Urbana-Champaign (UIUC), <sup>&dagger;</sup>Equal advising</p>
-      <div class="paper-actions">
-        <a class="arxiv-button" href="https://arxiv.org/abs/2611.32938" target="_blank" rel="noopener" aria-label="arXiv"><img src="../../assets/arxiv-logo.svg" alt="arXiv"></a>
-        <a class="link-button" href="https://arxiv.org/pdf/2611.32938" target="_blank" rel="noopener"><span>PDF</span></a>
-        <a class="link-button" href="https://www.semanticscholar.org/paper/e02603ed05340203152d1d54a45e0154a9cde486" target="_blank" rel="noopener"><span>Semantic Scholar</span></a>
+  <!-- ============ Hero ============ -->
+  <section class="lb-hero">
+    <div class="lb-wrap">
+      <p class="lb-kicker">Preprint &middot; under review</p>
+      <h1 class="lb-title">Lembas</h1>
+      <p class="lb-sub">Efficient Video Retrieval-Augmented Generation via Token Allocation</p>
+      <p class="lb-authors">
+        <a href="../../index.html">Ayush Barik</a><sup>1</sup>,&ensp;Fan Lai<sup>1&dagger;</sup>,&ensp;Francis Y. Yan<sup>1&dagger;</sup>
+      </p>
+      <p class="lb-affil"><sup>1</sup>University of Illinois Urbana-Champaign&ensp;&middot;&ensp;<sup>&dagger;</sup>Equal advising</p>
+      <div class="lb-actions">
+        <a class="lb-btn" href="https://arxiv.org/abs/2611.32938" target="_blank" rel="noopener">arXiv</a>
+        <a class="lb-btn" href="https://arxiv.org/pdf/2611.32938" target="_blank" rel="noopener">PDF</a>
+        <a class="lb-btn" href="https://scholar.google.com/citations?view_op=view_citation&amp;hl=en&amp;user=4lZA3SUAAAAJ&amp;citation_for_view=4lZA3SUAAAAJ:2osOgNQ5qMEC" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="lb-btn" href="https://www.semanticscholar.org/paper/e02603ed05340203152d1d54a45e0154a9cde486" target="_blank" rel="noopener">Semantic Scholar</a>
+        <a class="lb-btn" href="https://openalex.org/works/W7239875209" target="_blank" rel="noopener">OpenAlex</a>
+        <a class="lb-btn" href="#bibtex">BibTeX</a>
+        <a class="lb-btn" href="media/lembas-overview.mp4" download>Video (MP4)</a>
       </div>
 
-      <img class="research-figure figure-video-token-allocation" src="../../assets/video-token-allocation.png" alt="Overview of token allocation for video retrieval augmented generation: scoring, allocation, and inference">
+      <figure class="lb-player">
+        <div class="lb-player-frame">
+          <video id="lb-video" src="media/lembas-overview.mp4" poster="media/lembas-overview-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Overview animation: Top-K retrieval spends the token budget on 8 full frames and answers Orange, which is wrong; Lembas spreads the same budget over 12 frames and answers Blue, which is right."></video>
+        </div>
+        <div class="lb-player-bar">
+          <button type="button" id="lb-vbtn" class="lb-vbtn" aria-label="Pause video">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z"/><path class="i-play" d="M4.5 2.5v11l9-5.5z"/></svg>
+          </button>
+          <div class="lb-chapters" id="lb-chapters">
+            <button type="button" data-t="0" data-end="3.6" style="flex:3.6">Intro</button>
+            <button type="button" data-t="3.6" data-end="7" style="flex:3.4">Question</button>
+            <button type="button" data-t="7" data-end="13.6" style="flex:6.6">Top-K RAG</button>
+            <button type="button" data-t="13.6" data-end="21.6" style="flex:8">Lembas</button>
+            <button type="button" data-t="21.6" data-end="28" style="flex:6.4">Results</button>
+          </div>
+        </div>
+        <figcaption>A real question from the paper (Fig. 2). With the same token budget, Top-K retrieval spends it on 8 full frames; Lembas spreads it across 12 frames, keeping only the patches that matter.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-      <h2>In short</h2>
-      <p>This paper introduces Lembas, a plug-and-play method that makes long-video understanding with vision-language models (VLMs) more accurate for the same compute. Video retrieval-augmented generation (RAG) systems choose which frames and subtitles to give the model, but they do not ask how much each extra token is worth. Lembas treats this as a budgeting problem: it splits one shared token budget across frames and subtitles, using the fact that each extra token on the same item helps less, and that tokens spent on evidence similar to what is already included help even less. It solves this with an iterative water-filling algorithm that provably converges. In multi-turn conversations, Lembas reuses the tokens processed in earlier turns and uses the VLM's own attention to refine what is relevant, at no extra cost. Lembas improves accuracy by up to 7.2 percentage points over state-of-the-art baselines at comparable compute, and on multi-turn video understanding it reaches up to 1.5 points higher accuracy with 1.7&ndash;17.3&times; fewer TFLOPs.</p>
+  <nav class="lb-toc" aria-label="Sections">
+    <div class="lb-toc-inner">
+      <a href="#idea">Idea</a>
+      <a href="#value">Token value</a>
+      <a href="#allocation">Allocation</a>
+      <a href="#multiturn">Multi-turn</a>
+      <a href="#results">Results</a>
+      <a href="#bibtex">Cite</a>
+    </div>
+  </nav>
 
-      <h2>Abstract</h2>
-      <p>Efficient long-video understanding requires identifying relevant evidence while minimizing the tokens processed by vision-language models (VLMs). Existing video retrieval-augmented generation (RAG) methods rely on frame selection and token compression, but overlook how much each additional token is worth. We introduce Lembas, a plug-and-play framework that formulates video RAG as a token allocation problem over frames and subtitles under a shared budget. Our key insight is that the value of a token diminishes within each item and decreases further as similar evidence receives more tokens. Lembas captures both effects in a single objective and solves it with an efficient iterative water-filling algorithm that has a provable convergence guarantee. For multi-turn conversations, Lembas reuses the tokens processed in earlier turns and refines relevance with the VLM&#x27;s attention at no extra cost. Our evaluations show that Lembas improves accuracy by up to 7.2 percentage points over state-of-the-art baselines at comparable compute. On multi-turn video understanding, Lembas achieves up to 1.5 percentage points higher accuracy with 1.7-17.3x fewer TFLOPs.</p>
+  <main class="lb-main">
 
-      <h2>Citation</h2>
-      <pre class="bibtex">@article{barik2026efficient,
+    <!-- ============ TL;DR ============ -->
+    <section class="lb-stats" aria-label="Key results">
+      <div class="lb-stat">
+        <div class="lb-stat-num">+7.2<span> pts</span></div>
+        <div class="lb-stat-label">accuracy over state-of-the-art video RAG baselines at comparable compute (best case)</div>
+      </div>
+      <div class="lb-stat">
+        <div class="lb-stat-num">+8.1<span> pts</span></div>
+        <div class="lb-stat-label">over Top-K retrieval on 30&ndash;60 minute videos (Video-MME long, Qwen3-VL-8B)</div>
+      </div>
+      <div class="lb-stat">
+        <div class="lb-stat-num">1.7&ndash;17.3&times;</div>
+        <div class="lb-stat-label">fewer TFLOPs than baselines on multi-turn video QA, with 0.3&ndash;1.5 pts higher accuracy</div>
+      </div>
+    </section>
+
+    <!-- ============ Idea ============ -->
+    <section id="idea" class="lb-section">
+      <p class="lb-eyebrow">01 &middot; The idea</p>
+      <h2>Top-K asks <em>which</em> frames. Lembas asks <em>how many tokens</em> each one is worth.</h2>
+      <div class="lb-prose">
+        <p>A vision-language model (VLM) cannot read an hour of video, so video RAG retrieves a few relevant frames and subtitles and passes only those. Every retrieved frame then costs the same: hundreds of visual tokens, whether it holds the answer or repeats the frame before it.</p>
+        <p>But a token's value is not constant. The first few tokens of a frame carry most of what the model can use, and a frame adds little when similar frames are already in the context. Lembas treats retrieval as a <strong>budgeting problem</strong>: given one shared token budget, how many tokens should each frame and subtitle get?</p>
+      </div>
+
+      <div class="lb-card lb-fig2">
+        <div class="lb-card-head">
+          <div class="lb-q">
+            <span class="lb-q-label">Question</span>
+            <span class="lb-q-text">What is the color of the pneumatic air gun?</span>
+            <span class="lb-q-opts">A. Green&ensp; B. Red&ensp; C. Blue&ensp; D. Orange</span>
+          </div>
+          <div class="lb-seg" role="tablist" aria-label="Method">
+            <button type="button" role="tab" aria-selected="true" data-view="rag">Top-K RAG</button>
+            <button type="button" role="tab" aria-selected="false" data-view="lembas">Lembas</button>
+          </div>
+        </div>
+        <div class="lb-fig2-body">
+          <div class="lb-grid lb-grid-rag" data-panel="rag">
+            <img src="media/rag0.jpg" alt=""><img src="media/rag1.jpg" alt=""><img src="media/rag2.jpg" alt=""><img src="media/rag3.jpg" alt="">
+            <img src="media/rag4.jpg" alt=""><img src="media/rag5.jpg" alt=""><img src="media/rag6.jpg" alt=""><img src="media/rag7.jpg" alt="">
+          </div>
+          <div class="lb-grid lb-grid-lembas" data-panel="lembas" hidden></div>
+        </div>
+        <div class="lb-fig2-foot">
+          <span class="lb-answer" data-panel="rag">Answer: D. Orange <b class="lb-bad" aria-label="wrong">&#x2717;</b></span>
+          <span class="lb-answer" data-panel="lembas" hidden>Answer: C. Blue <b class="lb-good" aria-label="correct">&#x2713;</b></span>
+          <span class="lb-fig2-note" data-panel="rag">8 frames, every patch kept</span>
+          <span class="lb-fig2-note" data-panel="lembas" hidden>12 frames, 219 of 384 patches kept; washed-out patches are dropped</span>
+        </div>
+      </div>
+      <p class="lb-caption">From Figure 2 of the paper. Varying the tokens per frame lets Lembas keep evidence from more frames within a shared budget.</p>
+    </section>
+
+    <!-- ============ Method / token value ============ -->
+    <section id="value" class="lb-section">
+      <p class="lb-eyebrow">02 &middot; The objective</p>
+      <h2>Every extra token is worth a little less.</h2>
+      <div class="lb-prose">
+        <p>Lembas scores each candidate, splits the budget, and then keeps the highest-attention tokens of each item. The allocation step is a single optimization over frames <span class="m">\mathcal F</span> and subtitle segments <span class="m">\mathcal S</span>:</p>
+      </div>
+      <div class="lb-eq" data-tex="\max_{\mathbf b}\;\sum_{i\in\mathcal F} {\color{#257de0} r_i(q,\mathbf b)\,v_{\text{frame}}(b_i)} \;+\; \beta\sum_{i\in\mathcal S} {\color{#f47230} r_i(q,\mathbf b)\,v_{\text{text}}(b_i)} \quad\text{s.t.}\quad \sum_{i\in\mathcal F\cup\mathcal S} b_i \le B"></div>
+      <div class="lb-prose">
+        <p>Here <span class="m">b_i</span> is the number of tokens given to item <span class="m">i</span> and <span class="m">B</span> is the shared budget. Two effects shape the answer:</p>
+        <ol class="lb-points">
+          <li><strong>Diminishing returns within an item.</strong> A frame with <span class="m">b</span> tokens keeps a fraction <span class="m">v(b) = b/(b+\tau)</span> of its value. The paper fits <span class="m">\tau</span> to measured accuracy: <span class="m">\tau_{\text{frame}} = 38</span> and <span class="m">\tau_{\text{text}} = 13.6</span>. So a frame reaches <em>half</em> its value at just 38 tokens.</li>
+          <li><strong>Redundancy across items.</strong> Relevance is discounted by evidence already paid for: <span class="m">r_i(q,\mathbf b) = r_i(q) - \eta\sum_j s_{ij}\,v(b_j)</span>, where <span class="m">s_{ij}</span> is the embedding similarity of items <span class="m">i</span> and <span class="m">j</span>.</li>
+        </ol>
+      </div>
+
+      <div class="lb-card">
+        <div class="lb-card-title">
+          <span>Token value <span class="m">v(b) = b/(b+\tau)</span></span>
+          <span class="lb-legend"><i style="--c:var(--frame)"></i>Frame, <span class="m">\tau=38</span><i style="--c:var(--text)"></i>Subtitle, <span class="m">\tau=13.6</span></span>
+        </div>
+        <div id="tv-chart" class="lb-chart"></div>
+        <div class="lb-control">
+          <label for="tv-slider">Tokens per item</label>
+          <input type="range" id="tv-slider" min="0" max="300" value="158">
+          <output id="tv-out" class="lb-mono">38</output>
+        </div>
+        <p id="tv-read" class="lb-readout" aria-live="polite"></p>
+      </div>
+
+      <figure class="lb-figure">
+        <img src="../../assets/video-token-allocation.png" alt="Lembas workflow: (1) scoring frames and subtitles for relevance to the question, (2) allocating a shared token budget with water-filling, (3) keeping each item's top tokens by attention before the VLM answers.">
+        <figcaption>The full pipeline (Fig. 3). Scoring ranks frames and subtitles; allocation picks <span class="m">b_i</span>; inference keeps each item's top-<span class="m">b_i</span> tokens by vision-encoder attention.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ Allocation playground ============ -->
+    <section id="allocation" class="lb-section">
+      <p class="lb-eyebrow">03 &middot; Iterative water-filling</p>
+      <h2>Pour the budget in, and let similar evidence share.</h2>
+      <div class="lb-prose">
+        <p>With relevance fixed, the best split has a closed form, <span class="m">b_i = \big[\sqrt{\bar r_i\tau_i/\lambda} - \tau_i\big]_0^{b_i^{\max}}</span>. Lower a "water level" <span class="m">\lambda</span> until the budget is used: every item whose relevance clears <span class="m">\lambda\tau_i</span> gets tokens, and more relevant items get more. Redundancy couples the items, so Lembas repeats this step, discounting each item by the evidence the others already hold, and averages the results with Frank&ndash;Wolfe steps <span class="m">\gamma_\ell = 2/(\ell+1)</span>. The paper proves the gap to the optimum shrinks as <span class="m">O(1/\ell)</span>.</p>
+        <p>Try it below. <strong>Drag on the relevance bars to reshape them</strong>, change the budget, or turn up redundancy and watch tokens move from near-duplicate frames to new evidence.</p>
+      </div>
+
+      <div class="lb-card lb-play" id="play">
+        <div class="lb-filters">
+          <div class="lb-seg" id="play-method" role="radiogroup" aria-label="Allocation method">
+            <button type="button" data-m="topk" aria-pressed="false">Top-K</button>
+            <button type="button" data-m="uniform" aria-pressed="false">Uniform</button>
+            <button type="button" data-m="wf" aria-pressed="false">Water-filling</button>
+            <button type="button" data-m="lembas" aria-pressed="true">Lembas</button>
+          </div>
+          <div class="lb-btns">
+            <button type="button" class="lb-ghost" id="play-replay">Replay</button>
+            <button type="button" class="lb-ghost" id="play-new">New video</button>
+          </div>
+        </div>
+        <div class="lb-sliders">
+          <div class="lb-control"><label for="play-B">Budget <span class="m">B</span></label><input type="range" id="play-B" min="200" max="4000" step="50" value="1400"><output class="lb-mono" id="play-B-out"></output></div>
+          <div class="lb-control"><label for="play-eta">Redundancy <span class="m">\eta</span></label><input type="range" id="play-eta" min="0" max="0.02" step="0.001" value="0.006"><output class="lb-mono" id="play-eta-out"></output></div>
+          <div class="lb-control"><label for="play-beta">Subtitle weight <span class="m">\beta</span></label><input type="range" id="play-beta" min="0" max="1" step="0.05" value="0.5"><output class="lb-mono" id="play-beta-out"></output></div>
+        </div>
+        <div id="play-chart" class="lb-chart lb-play-chart" aria-label="Relevance and allocated tokens for each frame and subtitle"></div>
+        <div class="lb-play-foot">
+          <dl class="lb-kv" id="play-stats"></dl>
+          <div class="lb-compare">
+            <div class="lb-compare-title">Objective reached <span class="lb-dim">(toy example, higher is better)</span></div>
+            <div id="play-compare"></div>
+          </div>
+        </div>
+      </div>
+      <p class="lb-caption">A toy video of 36 frames and 18 subtitle segments, with up to 256 tokens per frame and 40 per subtitle. The <span class="m">\tau</span> values and Algorithm 1 (<span class="m">L=20</span> iterations, 60 bisection steps) follow the paper; relevance, embeddings and the <span class="m">\eta</span> scale are synthetic. Outlined bars show relevance <span class="m">r_i</span>, filled bars show it after the redundancy discount, and the dark line is the water level <span class="m">\lambda\tau</span>.</p>
+    </section>
+
+    <!-- ============ Multi-turn ============ -->
+    <section id="multiturn" class="lb-section">
+      <p class="lb-eyebrow">04 &middot; Conversations</p>
+      <h2>Later questions reuse what the model already read.</h2>
+      <div class="lb-prose">
+        <p>In a conversation, later turns often return to frames prefilled earlier. Since tokens are ranked once per item, a frame that already has its top <span class="m">c_i</span> tokens in the KV cache only needs the next ranks: Lembas prefills <span class="m">p_i^{(t)} = \max\big(0,\, b_i^{(t)} - c_i^{(t-1)}\big)</span> new tokens and appends them, so cached entries stay valid. Total prefill over a whole conversation is bounded by <span class="m">\sum_i b_i^{\max}</span>. For cached items, Lembas also blends retrieval relevance with the attention the VLM paid them, which comes free with prefill.</p>
+      </div>
+
+      <div class="lb-card lb-mt" id="mt">
+        <div class="lb-filters">
+          <div class="lb-seg" id="mt-turns" role="tablist" aria-label="Conversation turn"></div>
+          <div class="lb-btns"><button type="button" class="lb-ghost" id="mt-play">Play conversation</button></div>
+        </div>
+        <div class="lb-mt-body">
+          <ol class="lb-chat" id="mt-chat"></ol>
+          <div>
+            <div class="lb-card-title"><span>Tokens per frame at this turn</span>
+              <span class="lb-legend"><i style="--c:var(--frame-2)"></i>reused from cache<i style="--c:var(--frame)"></i>new prefill<i class="lb-outline"></i>cached, unused</span></div>
+            <div id="mt-chart" class="lb-chart"></div>
+            <div id="mt-totals" class="lb-mt-totals"></div>
+          </div>
+        </div>
+      </div>
+      <p class="lb-caption">Toy dialogue over 24 frames with a 900-token budget per turn; each turn's allocation comes from the same solver as above. Measured results are in Table 3 below.</p>
+    </section>
+
+    <!-- ============ Results ============ -->
+    <section id="results" class="lb-section">
+      <p class="lb-eyebrow">05 &middot; Results</p>
+      <h2>More accurate at matched compute, on every benchmark.</h2>
+      <div class="lb-prose">
+        <p>We evaluate on MLVU and LongVideoBench (without subtitles) and Video-MME (with subtitles), with Qwen3-VL-8B and InternVL3.5-4B, against Top-K retrieval and four recent selection and allocation methods. Compute is total TFLOPs, including any auxiliary model calls.</p>
+      </div>
+
+      <div class="lb-filters lb-filters-results" id="res-filters">
+        <div class="lb-seg" id="res-backbone" role="radiogroup" aria-label="Backbone">
+          <button type="button" data-v="qwen" aria-pressed="true">Qwen3-VL-8B</button>
+          <button type="button" data-v="intern" aria-pressed="false">InternVL3.5-4B</button>
+        </div>
+        <div class="lb-seg" id="res-bench" role="radiogroup" aria-label="Benchmark">
+          <button type="button" data-v="mlvu" aria-pressed="false">MLVU</button>
+          <button type="button" data-v="lvb" aria-pressed="false">LongVideoBench</button>
+          <button type="button" data-v="vmme" aria-pressed="true">Video-MME</button>
+        </div>
+      </div>
+
+      <div class="lb-card">
+        <div class="lb-card-title"><span id="res-title">Accuracy and compute</span><span class="lb-dim lb-mono" id="res-sub"></span></div>
+        <div id="res-chart" class="lb-chart"></div>
+      </div>
+
+      <div class="lb-two">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Gains grow with video length</span>
+            <span class="lb-legend"><i class="lb-dot" style="--c:var(--base)"></i>Top-K<i class="lb-dot" style="--c:var(--frame)"></i>Lembas</span></div>
+          <div id="len-chart" class="lb-chart"></div>
+          <p class="lb-note">Video-MME accuracy by video length: short &lt;2 min, medium 4&ndash;15 min, long 30&ndash;60 min.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Every component matters</span><span class="lb-dim lb-mono">Video-MME, Qwen3-VL-8B</span></div>
+          <div id="abl-chart" class="lb-chart"></div>
+          <p class="lb-note">Removing subtitle allocation costs the most: subtitles carry evidence that frames alone miss.</p>
+        </div>
+      </div>
+
+      <div class="lb-two">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Multi-turn (MT-Video-Bench)</span><span class="lb-dim lb-mono">Table 3</span></div>
+          <div id="mt-table" class="lb-chart"></div>
+          <p class="lb-note">Incremental allocation cuts prefill compute 2.5&times; for a 0.6-point accuracy cost; attention refinement improves accuracy while lowering compute.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>The solver is fast</span><span class="lb-dim lb-mono">solve time, seconds</span></div>
+          <div id="solver-chart" class="lb-chart"></div>
+          <p class="lb-note">Iterative water-filling matches Gurobi's integer optimum to three decimals and is 4&ndash;23&times; faster; the whole retrieve, allocate and prune step takes tens of milliseconds per query.</p>
+        </div>
+      </div>
+
+      <details class="lb-details">
+        <summary>Full results table (Table 1)</summary>
+        <div class="lb-table-wrap" id="res-table"></div>
+      </details>
+    </section>
+
+    <!-- ============ Abstract ============ -->
+    <section id="abstract" class="lb-section lb-abstract">
+      <p class="lb-eyebrow">Abstract</p>
+      <p>Efficient long-video understanding requires identifying relevant evidence while minimizing the tokens processed by vision-language models (VLMs). Existing video retrieval-augmented generation (RAG) methods rely on frame selection and token compression, but overlook how much each additional token is worth. We introduce Lembas, a plug-and-play framework that formulates video RAG as a token allocation problem over frames and subtitles under a shared budget. Our key insight is that the value of a token diminishes within each item and decreases further as similar evidence receives more tokens. Lembas captures both effects in a single objective and solves it with an efficient iterative water-filling algorithm that has a provable convergence guarantee. For multi-turn conversations, Lembas reuses the tokens processed in earlier turns and refines relevance with the VLM&rsquo;s attention at no extra cost. Our evaluations show that Lembas improves accuracy by up to 7.2 percentage points over state-of-the-art baselines at comparable compute. On multi-turn video understanding, Lembas achieves up to 1.5 percentage points higher accuracy with 1.7&ndash;17.3&times; fewer TFLOPs.</p>
+    </section>
+
+    <!-- ============ BibTeX ============ -->
+    <section id="bibtex" class="lb-section">
+      <p class="lb-eyebrow">Cite</p>
+      <div class="lb-bib">
+        <button type="button" class="lb-ghost lb-copy" id="bib-copy">Copy</button>
+        <pre id="bib-text">@article{barik2026efficient,
   title={Efficient Video Retrieval Augmented Generation via Token Allocation},
   author={Ayush Barik and Fan Lai and Francis Yan},
   journal={arXiv preprint arXiv:2611.32938},
   year={2026}
 }</pre>
-    </article>
+      </div>
+    </section>
   </main>
 
   <footer>
     <a href="../../index.html#paper6">&larr; All research by Ayush Barik</a>
   </footer>
 
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="lembas.js?v=1"></script>
+  <script defer src="lembas-play.js?v=1"></script>
+  <script defer src="lembas-results.js?v=1"></script>
 </body>
 </html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lembas overview animation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=Instrument+Serif&display=swap">
+  <style>
+    html, body { margin: 0; background: #0b0e14; }
+    canvas { display: block; width: 1920px; height: 1080px; }
+    body.preview canvas { width: 100vw; height: auto; }
+  </style>
+</head>
+<body>
+  <!-- Preview: open render.html?play from a local server. render.mjs drives it frame by frame. -->
+  <canvas id="c" width="1920" height="1080"></canvas>
+  <script src="hero.js"></script>
+  <script>
+    (async () => {
+      const ctx = document.getElementById('c').getContext('2d');
+      await Promise.all([
+        document.fonts.load('60px "Instrument Serif"'),
+        document.fonts.load('500 20px "IBM Plex Mono"'),
+      ]);
+      await LembasHero.load('../media');
+      window.renderAt = t => LembasHero.draw(ctx, t);
+      window.READY = true;
+      const params = new URLSearchParams(location.search);
+      if (params.has('t')) renderAt(+params.get('t'));
+      if (params.has('play')) {
+        document.body.classList.add('preview');
+        const t0 = performance.now();
+        const loop = now => { renderAt(((now - t0) / 1000) % LembasHero.DURATION); requestAnimationFrame(loop); };
+        requestAnimationFrame(loop);
+      }
+    })();
+  </script>
+</body>
+</html>

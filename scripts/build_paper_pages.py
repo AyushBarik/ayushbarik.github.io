@@ -17,6 +17,7 @@ PAPERS = [
     {
         "slug": "video-rag",
         "anchor": "paper6",
+        "custom_page": True,  # research/video-rag/ is the hand-built Lembas project page
         "title": "Efficient Video Retrieval Augmented Generation via Token Allocation",
         "status": "Preprint, under review",
         "venue_meta": None,
@@ -360,6 +361,8 @@ def page(p):
 
 def main(repo):
     for p in PAPERS:
+        if p.get("custom_page"):
+            continue  # hand-built project page; edit research/<slug>/ directly
         out = os.path.join(repo, "research", p["slug"], "index.html")
         os.makedirs(os.path.dirname(out), exist_ok=True)
         with open(out, "w") as f:
