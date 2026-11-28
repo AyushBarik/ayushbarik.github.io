@@ -11,7 +11,7 @@ import sys
 
 SITE = "https://ayushbarik.github.io"
 ME = "Ayush Barik"
-CSS_VERSION = "34"
+CSS_VERSION = "35"
 
 PAPERS = [
     {
@@ -185,8 +185,8 @@ PAPERS = [
             + [("Mayank Kulkarni", "5"), ("Mahdi Namazifar", "5"), ("Huan Zhang", "1"),
                ("Bin Hu", "1")],
         "affiliations": "<sup>1</sup>University of Illinois Urbana-Champaign (UIUC), <sup>2</sup>University of Pennsylvania, <sup>3</sup>UC San Diego, <sup>4</sup>University of Michigan, <sup>5</sup>Amazon AGI",
-        "figure": ("assets/EngDesign.png", "figure-engineering-agi",
-                   "Design style evaluation pipeline: LLM responses, program-based simulation, performance check, evaluation results"),
+        "figure": ("assets/EngDesign2.png", "figure-engineering-agi",
+                   "Example EngDesign task in computer architecture design (SSD tuning, DL_01) and its evaluation pipeline with the MQSim simulator"),
         "summary": (
             "EngDesign is a benchmark that tests whether large language models (LLMs) can do real "
             "engineering design, not just answer textbook questions. Its tasks cover nine engineering "
