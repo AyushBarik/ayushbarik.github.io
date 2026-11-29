@@ -1,0 +1,35 @@
+# Builds the CV on every push or pull request that could break it, so a problem (a LaTeX
+# package the runner lacks, a typo, a citation line update_cv.py can no longer find) shows up
+# within minutes of the change instead of on a later day's citation update. Nothing is committed.
+name: Check CV builds
+
+on:
+  push:
+    paths:
+      - "cv/**"
+      - "scripts/build_cv.sh"
+      - "scripts/update_cv.py"
+      - ".github/workflows/**"
+  pull_request:
+    paths:
+      - "cv/**"
+      - "scripts/build_cv.sh"
+      - "scripts/update_cv.py"
+      - ".github/workflows/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # The daily job rewrites the citation line with this script; make sure it still finds it.
+      - name: Write the current numbers into the CV
+        run: python3 scripts/update_cv.py
+
+      - name: Build the CV PDF
+        run: scripts/build_cv.sh --install

@@ -2,6 +2,11 @@
 # when the numbers change, which redeploys the GitHub Pages site. The same numbers (and the
 # "as of" month) are then written into the CV, and its PDF is rebuilt when they changed.
 #
+# The website numbers never wait on the CV: if writing the CV or building its PDF fails, the new
+# data/citations.json is still committed, the CV is left as it was (so the next run tries it
+# again), and the run is marked failed so the problem is noticed. check-cv.yml builds the CV on
+# every push that touches it, so a CV edit that breaks the build is caught there first.
+#
 # Google Scholar is included when the repository secret SERPAPI_KEY is set
 # (Settings > Secrets and variables > Actions). Without it, only Semantic Scholar and OpenAlex
 # are used. A normal day costs one SerpApi search; see scripts/update_citations.py.
@@ -36,6 +41,7 @@ jobs:
 
       - name: Write the numbers into the CV
         id: cv
+        continue-on-error: true
         run: |
           python3 scripts/update_cv.py
           if git diff --quiet -- cv/Ayush_Barik_CV.tex; then
@@ -46,20 +52,22 @@ jobs:
 
       # LaTeX is only installed on days the CV actually changed.
       - name: Rebuild the CV PDF
+        id: pdf
         if: steps.cv.outputs.changed == 'true'
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends \
-            texlive-latex-base texlive-latex-recommended texlive-latex-extra texlive-fonts-recommended
-          mkdir -p "$RUNNER_TEMP/cv"
-          for pass in 1 2; do
-            pdflatex -interaction=nonstopmode -halt-on-error -output-directory "$RUNNER_TEMP/cv" cv/Ayush_Barik_CV.tex
-          done
-          cp "$RUNNER_TEMP/cv/Ayush_Barik_CV.pdf" assets/Ayush_Barik_CV.pdf
+        continue-on-error: true
+        run: scripts/build_cv.sh --install
 
-      - name: Commit if changed
+      - name: Commit and push if changed
+        env:
+          CV_OK: ${{ steps.cv.outcome == 'success' && steps.pdf.outcome != 'failure' }}
         run: |
-          git add data/citations.json cv/Ayush_Barik_CV.tex assets/Ayush_Barik_CV.pdf
+          git add data/citations.json
+          if [ "$CV_OK" = "true" ]; then
+            git add cv/Ayush_Barik_CV.tex assets/Ayush_Barik_CV.pdf
+          else
+            echo "CV not updated this run; committing the website numbers only."
+            git checkout -- cv/Ayush_Barik_CV.tex assets/Ayush_Barik_CV.pdf
+          fi
           if git diff --cached --quiet; then
             echo "No change."
             exit 0
@@ -67,4 +75,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update citation counts"
-          git push
+          # Someone may have pushed while this ran; put this commit on top rather than fail.
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Fail the run if the CV could not be updated
+        if: steps.cv.outcome == 'failure' || steps.pdf.outcome == 'failure'
+        run: |
+          echo "::error::The website numbers were updated, but the CV was not. See the steps above."
+          exit 1
