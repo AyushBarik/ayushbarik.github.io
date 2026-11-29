@@ -1,12 +1,12 @@
 {
- "updated": "2026-11-28",
+ "updated": "2026-11-29",
  "sources": [
   "gs",
   "s2",
   "oa"
  ],
  "totals": {
-  "citations": 56,
+  "citations": 57,
   "h": 3,
   "i10": 1
  },
@@ -30,10 +30,10 @@
    "combined": 3
   },
   "paper2": {
-   "gs": 3,
+   "gs": 4,
    "s2": 6,
    "oa": 4,
-   "combined": 6
+   "combined": 7
   },
   "paper1": {
    "gs": 19,
@@ -43,7 +43,7 @@
   }
  },
  "gs_profile": {
-  "citations": 24,
+  "citations": 25,
   "h": 2,
   "i10": 1
  },
@@ -51,8 +51,8 @@
   "paper6": 0,
   "paper4": 0,
   "paper3": 2,
-  "paper2": 3,
-  "paper1": 19
+  "paper1": 19,
+  "paper2": 4
  },
  "lists": {
   "s2": {
@@ -371,12 +371,12 @@
      "doi": "https://doi.org/10.48550/arxiv.2610.06668"
     },
     {
-     "title": "TSNBench: Benchmarking LLM Proficiency in Time-Sensitive Networking",
-     "doi": "https://doi.org/10.48550/arxiv.2605.09481"
-    },
-    {
      "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
      "doi": "https://doi.org/10.48550/arxiv.2610.26861"
+    },
+    {
+     "title": "TSNBench: Benchmarking LLM Proficiency in Time-Sensitive Networking",
+     "doi": "https://doi.org/10.48550/arxiv.2605.09481"
     },
     {
      "title": "PLE: Physical-Engineering's Last Exam",
@@ -475,23 +475,6 @@
      "doi": null
     }
    ],
-   "paper2": [
-    {
-     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
-     "arxiv": "2611.31471",
-     "doi": null
-    },
-    {
-     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
-     "arxiv": "2611.05451",
-     "doi": null
-    },
-    {
-     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "arxiv": "2610.04538",
-     "doi": null
-    }
-   ],
    "paper1": [
     {
      "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
@@ -586,6 +569,28 @@
     {
      "title": "Safety in Controls",
      "arxiv": null,
+     "doi": null
+    }
+   ],
+   "paper2": [
+    {
+     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
+     "arxiv": "2610.02201",
+     "doi": null
+    },
+    {
+     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
+     "arxiv": "2611.31471",
+     "doi": null
+    },
+    {
+     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
+     "arxiv": "2611.05451",
+     "doi": null
+    },
+    {
+     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
+     "arxiv": "2610.04538",
      "doi": null
     }
    ]
