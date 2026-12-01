@@ -11,10 +11,16 @@
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
 
-% Section heading: bold small caps over a full-width rule.
-\newcommand{\rsection}[1]{\vspace{7pt}{\bfseries\scshape #1}\par\vspace{-6pt}\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+% Start a new page unless at least #1 of space is left, so a heading never ends a page
+% (same mechanism as the needspace package, defined here to avoid another dependency).
+\makeatletter
+\newcommand{\keepspace}[1]{\par\penalty-100\begingroup\setlength{\dimen@}{#1}%
+  \vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@\vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup}
+\makeatother
+% Section heading: bold small caps over a full-width rule, kept with the first lines below it.
+\newcommand{\rsection}[1]{\keepspace{5\baselineskip}\vspace{7pt}{\bfseries\scshape #1}\par\vspace{-6pt}\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
 % Indented block under a section heading.
-\newenvironment{rblock}{\begin{list}{}{\leftmargin=1.5em\itemsep=8pt\topsep=2pt}}{\end{list}}
+\newenvironment{rblock}{\begin{list}{}{\leftmargin=1.5em\itemsep=5pt\topsep=2pt}}{\end{list}}
 % Two-line entry: bold title and italic dates, then italic role and italic place.
 \newcommand{\entry}[4]{\item \textbf{#1} \hfill \textit{#2}\\ \textit{#3} \hfill \textit{#4}}
 \newcommand{\me}{\uline{Ayush Barik}}
@@ -44,7 +50,7 @@
   {\small (Numbers derived by combining Google Scholar, Semantic Scholar, and OpenAlex, with duplicates removed.)}
 \end{rblock}
 
-\rsection{Research}
+\rsection{Publications \& Preprints}
 \begin{enumerate}[leftmargin=1.5em,itemsep=4pt,topsep=3pt]
 \pub{SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving}
   {\me$^1$, Sofia Stoica$^1$, Nikhil Sarda$^2$, Arnav Kethana$^1$, Abhinav Khanduja$^1$, Muchen Xu$^1$, Fan Lai$^1$}
@@ -66,12 +72,32 @@
 \end{enumerate}
 
 \newpage
+\rsection{Research Experience}
+\begingroup\hyphenpenalty=10000\exhyphenpenalty=10000\emergencystretch=3em
+\begin{rblock}
+  \item \textbf{Training-Free Diffusion Acceleration and Alignment}
+  \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
+    \item Developed SoundWeaver, which warm-starts text-to-audio diffusion from existing audio, achieving a \mbox{1.48--3.74$\times$} speedup while maintaining quality~[1].
+    \item Co-developed FlashDiff, which allocates fewer NFEs to simple image regions to improve throughput by \mbox{1.2--2.2$\times$}, and extended it to higher-order solvers and audio generation~[4].
+    \item Contributed to RewardFlow, which edits images by guiding pretrained diffusion models with multiple rewards, improving PIE-Bench accuracy by 8.6\% with \mbox{60--80\%} fewer sampling steps~[5].
+  \end{itemize}
+  \item \textbf{Long-Video Understanding}
+  \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
+    \item Developed a video RAG method that allocates tokens across frames and transcripts via convex optimization, improving accuracy by up to 7.2 points at comparable cost~[2].
+  \end{itemize}
+  \item \textbf{3D Room Acoustics}
+  \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
+    \item Co-developed CHOIR, which generates room impulse responses via flow matching, and designed its neural wave solver to correct their energy envelope, reducing error by \mbox{9.3--20.9\%} over prior work~[3].
+  \end{itemize}
+\end{rblock}
+\endgroup
+
 \rsection{Projects}
 \begin{rblock}
   \item \textbf{Persistent Downloads Button (JavaScript, 900+ installs)}\\
   An extension that keeps recent downloads in a toolbar popup, since in some browsers (e.g., Brave) the recent downloads button disappears after a while. Files in the popup can be opened or dragged and dropped into a website's upload area; specifically, a Manifest V3 service worker streams the file in chunks and attaches it to the page. Runs on-device, delivering a $\sim$10 MB file in $\sim$50 ms.
   \item \textbf{GPT-2 Inference Engine (CUDA)}\\
-  Built GPT-2 Inference from scratch (attention, FFN, LayerNorm) and profiled on NVIDIA A40 GPUs; optimized with FlashAttention-2, KV caching, CUTLASS kernel fusion, double-buffering, and shared memory swizzling.
+  Built GPT-2 inference from scratch (attention, FFN, LayerNorm) and profiled on NVIDIA A40 GPUs; optimized with FlashAttention-2, KV caching, CUTLASS kernel fusion, double-buffering, and shared memory swizzling.
 \end{rblock}
 
 \rsection{Teaching}
