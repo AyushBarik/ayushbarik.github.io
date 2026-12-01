@@ -18,7 +18,7 @@
   \vskip\z@\@plus\dimen@\penalty-100\vskip\z@\@plus-\dimen@\vskip\dimen@\penalty9999\vskip-\dimen@\vskip\z@skip\endgroup}
 \makeatother
 % Section heading: bold small caps over a full-width rule, kept with the first lines below it.
-\newcommand{\rsection}[1]{\keepspace{5\baselineskip}\vspace{7pt}{\bfseries\scshape #1}\par\vspace{-6pt}\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
+\newcommand{\rsection}[1]{\keepspace{3\baselineskip}\vspace{7pt}{\bfseries\scshape #1}\par\vspace{-6pt}\rule{\linewidth}{0.6pt}\par\vspace{2pt}}
 % Indented block under a section heading.
 \newenvironment{rblock}{\begin{list}{}{\leftmargin=1.5em\itemsep=5pt\topsep=2pt}}{\end{list}}
 % Two-line entry: bold title and italic dates, then italic role and italic place.
@@ -34,7 +34,7 @@
 \end{center}
 
 \rsection{Research Interests}
-\begin{rblock}\item Computer Vision, Audio, ML Systems, Diffusion/Flow Matching, Optimization Theory, Algorithms, Inference, Efficiency\end{rblock}
+\begin{rblock}\item Computer Vision, Audio, ML Systems, Diffusion, Optimization Theory, Algorithms, Inference, Efficiency\end{rblock}
 
 \rsection{Education}
 \begin{rblock}\item
@@ -95,7 +95,7 @@
 \rsection{Projects}
 \begin{rblock}
   \item \textbf{Persistent Downloads Button (JavaScript, 900+ installs)}\\
-  An extension that keeps recent downloads in a toolbar popup, since in some browsers (e.g., Brave) the recent downloads button disappears after a while. Files in the popup can be opened or dragged and dropped into a website's upload area; specifically, a Manifest V3 service worker streams the file in chunks and attaches it to the page. Runs on-device, delivering a $\sim$10 MB file in $\sim$50 ms.
+  An extension that keeps recent downloads in a toolbar popup, since in some browsers (e.g., Brave) the recent downloads button disappears after a while. Files can be opened or dragged into a website's upload area; a Manifest V3 service worker streams each file in chunks, delivering $\sim$10 MB in $\sim$50 ms on-device.
   \item \textbf{GPT-2 Inference Engine (CUDA)}\\
   Built GPT-2 inference from scratch (attention, FFN, LayerNorm) and profiled on NVIDIA A40 GPUs; optimized with FlashAttention-2, KV caching, CUTLASS kernel fusion, double-buffering, and shared memory swizzling.
 \end{rblock}
@@ -111,7 +111,7 @@
 
 \rsection{Service}
 \begin{rblock}
-  \item \textbf{Reviewer}\\ ICLR (2027)
+  \item \textbf{Reviewer:} ICLR (2027), MLSys (2027)
 \end{rblock}
 
 \rsection{Awards}
