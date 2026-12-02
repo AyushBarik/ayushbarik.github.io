@@ -41,7 +41,7 @@
   \textbf{University of Illinois Urbana-Champaign} \hfill \textit{Aug. 2023 -- May 2027}\\
   Bachelor of Science in Computer Engineering, GPA: 3.90/4.00 \hfill \textit{Illinois, USA}\\
   James Scholar Honors Student\\
-  Advised By Prof. Fan Lai, Prof. Francis Yan, and Prof. Romit Roy Choudhury
+  Advised by Prof. Fan Lai, Prof. Francis Yan, and Prof. Romit Roy Choudhury
 \end{rblock}
 
 \rsection{Research Impact}
@@ -54,15 +54,15 @@
 \begin{enumerate}[leftmargin=1.5em,itemsep=4pt,topsep=3pt]
 \pub{SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving}
   {\me$^1$, Sofia Stoica$^1$, Nikhil Sarda$^2$, Arnav Kethana$^1$, Abhinav Khanduja$^1$, Muchen Xu$^1$, Fan Lai$^1$}
-  {$^1$UIUC, $^2$Assured Intelligence}{(ICLR 2027 in-submission)}
+  {$^1$UIUC, $^2$Assured Intelligence}{(ICLR 2027, under review)}
 \pub{Efficient Video Retrieval Augmented Generation via Token Allocation}
-  {\me$^1$, Fan Lai$^{1\dagger}$, Francis Yan$^{1\dagger}$}{$^1$UIUC, $^\dagger$Equal advising}{(CVPR 2027 in-submission)}
+  {\me$^1$, Fan Lai$^{1\dagger}$, Francis Yan$^{1\dagger}$}{$^1$UIUC, $^\dagger$Equal advising}{(CVPR 2027, under review)}
 \pub{CHOIR: Generating High-Fidelity Room Impulse Responses Using Conditional Flows}
   {Chaitanya Amballa$^1$, \me$^1$, Steve Lin$^1$, Jim Sun$^2$, Mehmet Ergezer$^2$, Vamshi Krishna Chillara$^2$, Wontak Kim$^2$, Romit Roy Choudhury$^{1,2}$}
-  {$^1$UIUC, $^2$Amazon}{(ICASSP 2027 in-submission)}
+  {$^1$UIUC, $^2$Amazon}{(ICASSP 2027, under review)}
 \pub{FlashDiff: Efficient Regional Execution and Scheduling for Diffusion Model Serving}
   {Yaqi Qiao$^1$, Ping He$^2$, Songrun Xie$^3$, \me$^1$, Chensong Zhang$^4$, Zhengzhong Tu$^5$, Fan Lai$^1$}
-  {$^1$UIUC, $^2$Vanderbilt University, $^3$HKUST, $^4$Nvidia, $^5$Texas A\&M University}{(MLSys 2027 in-submission)}
+  {$^1$UIUC, $^2$Vanderbilt University, $^3$HKUST, $^4$Nvidia, $^5$Texas A\&M University}{(MLSys 2027, under review)}
 \pub{RewardFlow: Generate Images by Optimizing What You Reward}
   {Onkar Susladkar$^1$, Dong-Hwan Jang$^1$, Tushar Prakash$^2$, Adheesh Juvekar$^1$, Vedant Shah$^1$, \me$^1$, Nabeel Bashir$^1$, Muntasir Wahed$^1$, Ritish Shrirao$^1$, Ismini Lourentzou$^1$}
   {$^1$UIUC, $^2$Sony}{(CVPR 2026)}
@@ -78,32 +78,32 @@
   \item \textbf{Training-Free Diffusion Acceleration and Alignment}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
     \item Developed SoundWeaver, which warm-starts text-to-audio diffusion from existing audio, achieving a \mbox{1.48--3.74$\times$} speedup while maintaining quality~[1].
-    \item Co-developed FlashDiff, which allocates fewer NFEs to simple image regions to improve throughput by \mbox{1.2--2.2$\times$}, and extended it to higher-order solvers and audio generation~[4].
+    \item Co-developed FlashDiff, which splits each image into regions and gives semantically simpler regions fewer NFEs, improving throughput by \mbox{1.2--2.2$\times$}. Provided its theoretical error analysis and extended it to higher-order solvers and audio generation~[4].
     \item Contributed to RewardFlow, which edits images by guiding pretrained diffusion models with multiple rewards, improving PIE-Bench accuracy by 8.6\% with \mbox{60--80\%} fewer sampling steps~[5].
   \end{itemize}
   \item \textbf{Long-Video Understanding}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-    \item Developed a video RAG method that allocates tokens across frames and transcripts via convex optimization, improving accuracy by up to 7.2 points at comparable cost~[2].
+    \item Developed a video RAG method that allocates tokens across frames and transcripts via convex optimization, improving accuracy by up to 7.2 percentage points at comparable compute~[2].
   \end{itemize}
   \item \textbf{3D Room Acoustics}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-    \item Co-developed CHOIR, which generates room impulse responses via flow matching, and designed its neural wave solver to correct their energy envelope, reducing error by \mbox{9.3--20.9\%} over prior work~[3].
+    \item Co-developed a flow-matching model that generates room impulse responses (RIRs) to simulate speech acoustics in 3D environments, and paired it with a custom neural wave solver to correct the RIR energy envelope, reducing error by \mbox{9.3--20.9\%} over prior work~[3].
   \end{itemize}
 \end{rblock}
 \endgroup
 
 \rsection{Projects}
 \begin{rblock}
-  \item \textbf{Persistent Downloads Button (JavaScript, 900+ installs)}\\
-  An extension that keeps recent downloads in a toolbar popup, since in some browsers (e.g., Brave) the recent downloads button disappears after a while. Files can be opened or dragged into a website's upload area; a Manifest V3 service worker streams each file in chunks, delivering $\sim$10 MB in $\sim$50 ms on-device.
+  \item \textbf{Persistent Downloads Button (JavaScript, 1k+ installs)}\\
+  Built a toolbar popup of recent downloads for browsers like Brave that hide the recent downloads button. Files can be opened or dragged into upload areas; a Manifest V3 service worker streams a $\sim$10 MB file in $\sim$50 ms.
   \item \textbf{GPT-2 Inference Engine (CUDA)}\\
-  Built GPT-2 inference from scratch (attention, FFN, LayerNorm) and profiled on NVIDIA A40 GPUs; optimized with FlashAttention-2, KV caching, CUTLASS kernel fusion, double-buffering, and shared memory swizzling.
+  Built GPT-2 inference from scratch (attention, FFN, LayerNorm) and profiled it on A40 GPUs. Optimized it with FlashAttention-2, KV caching, CUTLASS kernel fusion, double buffering, and shared-memory swizzling.
 \end{rblock}
 
 \rsection{Teaching}
 \begin{rblock}
   \entry{ECE 220: Computer Systems \& Programming}{Fall 2024, Spring 2025, Fall 2025}{Undergrad TA, University of Illinois Urbana-Champaign}{Illinois, USA}
-  \entry{MATH 257: Linear Algebra w/ Computational Applications}{Summer 2025}{Undergrad TA, University of Illinois Urbana-Champaign}{Illinois, USA}
+  \entry{MATH 257: Linear Algebra with Computational Applications}{Summer 2025}{Undergrad TA, University of Illinois Urbana-Champaign}{Illinois, USA}
   \entry{ECE 364: Programming Methods for Machine Learning}{Fall 2025, Fall 2026}{Undergrad TA, University of Illinois Urbana-Champaign}{Illinois, USA}
   \entry{USA Computing Olympiad Tutor}{Fall 2024}{Private Online Tutor}{Online}
   \entry{English Tutor}{Spring 2022, Fall 2022}{DMNAPK Rehabilitation Center for Young Girls}{Dhaka, Bangladesh}
