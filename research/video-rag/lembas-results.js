@@ -1,4 +1,4 @@
-/* Lembas project page: results charts. Numbers are from Tables 1, 2, 3 and 5 of the paper. */
+/* Lembas project page: results charts. Numbers are from Tables 1-3 of the paper (arXiv v2) and the solver table in its supplement. */
 (() => {
   'use strict';
   const { $, S, svgIn, text, css, showTip, hideTip, redraws, seg } = window.LB;
@@ -152,7 +152,7 @@
     { n: 'Gurobi', t: [0.038, 0.031, 0.089, 0.199, 0.557, 3.013, 5.029] },
     { n: 'SCIP', t: [1.943, 3.989, 9.655, 23.927, 51.662, null, null] },
     { n: 'CVXPY', t: [0.010, 0.013, 0.039, 0.040, 0.080, 0.763, 1.794] },
-    { n: 'Ours', me: true, t: [0.006, 0.007, 0.009, 0.031, 0.025, 0.132, 0.256] },
+    { n: 'Lembas', me: true, t: [0.006, 0.007, 0.009, 0.031, 0.025, 0.132, 0.256] },
   ];
   function drawSolver() {
     const box = $('#solver-chart');

@@ -114,7 +114,7 @@
   }
 
   /* ---------- Figure 2 ---------- */
-  // kept patches per Lembas frame (8 x 4 grid), measured from the paper's Figure 2
+  // retained tokens per Lembas frame on a coarse 8 x 4 grid, measured from the paper's Figure 2
   const MASKS = [
     '00000000000000000100000100111100', '00000000010010000000111000000100',
     '11111111111111111111111111111111', '11111111111111111111111111111111',
@@ -127,7 +127,7 @@
   if (lemGrid) {
     lemGrid.innerHTML = MASKS.map((m, i) => {
       const k = m.split('1').length - 1;
-      return `<figure><img src="media/lem${i}.jpg" alt=""><figcaption>${k}/32<span class="bar"><b style="width:${(k / 32) * 100}%"></b></span></figcaption></figure>`;
+      return `<figure><img src="media/lem${i}.jpg" alt=""><figcaption>${Math.round((k / 32) * 100)}%<span class="bar"><b style="width:${(k / 32) * 100}%"></b></span></figcaption></figure>`;
     }).join('');
   }
   const fig2 = $('.lb-fig2');
@@ -144,8 +144,9 @@
   /* ---------- token value chart ---------- */
   const TAU_F = 38, TAU_T = 13.6;
   const tvBox = $('#tv-chart'), tvSlider = $('#tv-slider'), tvOut = $('#tv-out'), tvRead = $('#tv-read');
-  const sliderToB = s => Math.round(Math.pow(10, s / 100));
-  const bToSlider = b => Math.round(Math.log10(b) * 100);
+  const TV_MAX = 400; // linear axis, so the curve shows its concavity
+  const sliderToB = s => Math.round(s);
+  const bToSlider = b => Math.round(b);
   let tvB = 38;
 
   function drawTV() {
@@ -153,22 +154,22 @@
     const W = tvBox.clientWidth, H = Math.round(Math.max(220, Math.min(300, W * 0.42)));
     const m = { l: 40, r: 14, t: 12, b: 34 };
     const iw = W - m.l - m.r, ih = H - m.t - m.b;
-    const x = b => m.l + (Math.log10(b) / 3) * iw;
+    const x = b => m.l + (b / TV_MAX) * iw;
     const y = v => m.t + (1 - v) * ih;
     const svg = svgIn(tvBox, W, H);
-    svg.setAttribute('aria-label', 'Token value v(b) against tokens per item, log scale from 1 to 1000 tokens');
+    svg.setAttribute('aria-label', `Token value v(b) against tokens per item, from 0 to ${TV_MAX} tokens`);
     const grid = S('g', {}, svg);
     [0, 0.25, 0.5, 0.75, 1].forEach(v => {
       S('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? css('--axis') : css('--line'), 'stroke-width': 1 }, grid);
       text(grid, m.l - 8, y(v) + 4, v === 0 ? '0' : v === 1 ? '1' : String(v), 'ax', { 'text-anchor': 'end' });
     });
-    [1, 10, 100, 1000].forEach(b => text(grid, x(b), H - m.b + 18, String(b), 'ax', { 'text-anchor': 'middle' }));
-    [2, 3, 5, 20, 30, 50, 200, 300, 500].forEach(b => S('line', { x1: x(b), x2: x(b), y1: y(0), y2: y(0) + 4, stroke: css('--axis') }, grid));
-    text(grid, m.l + iw / 2, H - 2, 'tokens per item (log scale)', 'ax', { 'text-anchor': 'middle' });
+    [0, 100, 200, 300, 400].forEach(b => text(grid, x(b), H - m.b + 18, String(b), 'ax', { 'text-anchor': 'middle' }));
+    [50, 150, 250, 350].forEach(b => S('line', { x1: x(b), x2: x(b), y1: y(0), y2: y(0) + 4, stroke: css('--axis') }, grid));
+    text(grid, m.l + iw / 2, H - 2, 'tokens per item', 'ax', { 'text-anchor': 'middle' });
 
     const curve = (tau, color) => {
       let d = '';
-      for (let i = 0; i <= 200; i++) { const b = Math.pow(10, (3 * i) / 200); d += (i ? 'L' : 'M') + x(b).toFixed(1) + ',' + y(b / (b + tau)).toFixed(1); }
+      for (let i = 0; i <= 200; i++) { const b = (TV_MAX * i) / 200; d += (i ? 'L' : 'M') + x(b).toFixed(1) + ',' + y(b / (b + tau)).toFixed(1); }
       S('path', { d, fill: 'none', stroke: color, 'stroke-width': 2, 'stroke-linecap': 'round' }, svg);
     };
     curve(TAU_T, css('--text'));
@@ -176,9 +177,8 @@
     // half-value markers
     [[TAU_F, '--frame', 'τ = 38'], [TAU_T, '--text', 'τ = 13.6']].forEach(([tau, c, lab], i) => {
       S('line', { x1: x(tau), x2: x(tau), y1: y(0.5), y2: y(0), stroke: css(c), 'stroke-width': 1, opacity: 0.45 }, svg);
-      text(svg, x(tau) + (i ? -5 : 5), y(0) - 6, lab, 'ax', { 'text-anchor': i ? 'end' : 'start' });
     });
-    text(svg, m.l + 4, y(0.5) - 6, 'half value', 'ax');
+    text(svg, W - m.r - 4, y(0.5) - 6, 'half value, at b = τ', 'ax', { 'text-anchor': 'end' });
 
     const cursor = S('g', {}, svg);
     const vline = S('line', { y1: m.t, y2: y(0), stroke: css('--ink'), 'stroke-width': 1, opacity: 0.5 }, cursor);
@@ -196,7 +196,7 @@
     const fromEvent = ev => {
       const r = svg.getBoundingClientRect();
       const px = Math.max(0, Math.min(iw, ev.clientX - r.left - m.l));
-      return Math.max(1, Math.round(Math.pow(10, (3 * px) / iw)));
+      return Math.round((px / iw) * TV_MAX);
     };
     let dragging = false;
     hit.addEventListener('pointerdown', ev => { dragging = true; hit.setPointerCapture(ev.pointerId); setTV(fromEvent(ev)); });
@@ -212,8 +212,8 @@
     const vf = b / (b + TAU_F), vt = b / (b + TAU_T);
     const worthF = Math.pow((b + TAU_F) / TAU_F, 2); // marginal value of token 1 vs token b
     tvRead.innerHTML =
-      `At <b>${b}</b> token${b === 1 ? '' : 's'}, a frame keeps <b>${Math.round(vf * 100)}%</b> of its value and a subtitle <b>${Math.round(vt * 100)}%</b>. ` +
-      (b > 1 ? `The next frame token is worth <b>1/${worthF < 10 ? worthF.toFixed(1) : Math.round(worthF)}</b> of the first one, so those tokens buy more on another frame.` : 'The first token is the most valuable one.');
+      `At <b>${b}</b> token${b === 1 ? '' : 's'}, a frame retains <b>${Math.round(vf * 100)}%</b> of its value and a subtitle <b>${Math.round(vt * 100)}%</b>. ` +
+      `The marginal gain of a frame token, <i>v</i>′(<i>b</i>), is <b>${(100 / worthF).toFixed(100 / worthF < 10 ? 1 : 0)}%</b> of <i>v</i>′(0).`;
   }
   if (tvBox) {
     drawTV();

@@ -91,11 +91,11 @@
         r: Math.min(1, Math.max(0.02, lv * (0.75 + 0.3 * rnd()))),
         emb: unit(tv[sc].map(x => x + 0.6 * gauss())) });
     }
-    const Sbase = items.map(a => items.map(c => (a.mod === c.mod ? Math.max(0, a.emb.reduce((t, x, d) => t + x * c.emb[d], 0)) : 0)));
+    const Sbase = items.map(a => items.map(c => (a.mod === c.mod ? a.emb.reduce((t, x, d) => t + x * c.emb[d], 0) : 0)));
     return { items, Sbase };
   }
 
-  // Top-K: most relevant frames at full tokens, plus their aligned subtitles, while they fit
+  // Top-K: the K most relevant frames at their full token count, plus their aligned subtitles
   function topK(items, B) {
     const b = new Array(items.length).fill(0);
     let used = 0;
@@ -103,7 +103,7 @@
     for (const i of frames) {
       const si = NF + Math.floor(items[i].slot / 2);
       const cost = BMAX_F + (b[si] ? 0 : BMAX_T);
-      if (used + cost > B) continue;
+      if (used + cost > B) break; // K is the largest prefix of the ranking that fits
       b[i] = BMAX_F; b[si] = BMAX_T; used += cost;
     }
     return b;
@@ -130,12 +130,16 @@
   if (box) {
     const st = { seed: 3, method: 'lembas', B: 1400, eta: 0.006, beta: 0.5 };
     let vid = makeVideo(st.seed);
-    let view = null; // what is on screen: {rt (display units), b, lam, showLine}
-    let anim = null;
+    // target: the state the solver (or the running animation) reports; view: what is drawn, eased toward target.
+    // A state is {rt: relevance after discount (bar units), b: tokens, lines: [frames, subtitles] threshold or null, label}.
+    let target = null, view = null, script = null, raf = 0, lastT = 0, touched = false;
     const ui = {};
 
     const fmtInt = n => Math.round(n).toLocaleString('en-US');
     const out = (id, s) => { $(id).textContent = s; };
+    // Relevance is drawn on a square-root scale. Since b = sqrt(tau / lambda) * (sqrt(r) - sqrt(lambda * tau)),
+    // the height of a bar above the threshold lambda * tau is proportional to its token count (up to b_max).
+    const sq = x => Math.sqrt(Math.max(0, Math.min(1, x)));
 
     function compute(method) {
       const { items, Sbase } = vid;
@@ -144,7 +148,7 @@
       return solve(items, Sbase, st.B, st.eta, st.beta, method === 'wf' ? 1 : 20);
     }
 
-    // relevance after discount, converted back to the bar scale of each lane
+    // relevance after discount, converted back to the bar units of each lane
     function toDisplay(rt) {
       const { items } = vid;
       const sum = [0, 0];
@@ -154,26 +158,33 @@
         return w > 0 ? Math.max(0, (r / w) * sum[items[i].mod]) : 0;
       });
     }
+    // the threshold lambda * tau in the same units; null when no item of the lane can pass it
     function lineDisplay(lam) {
       const { items } = vid;
       const sum = [0, 0];
       items.forEach(it => (sum[it.mod] += it.r));
-      return [lam * TAU_F * sum[0], st.beta > 0 ? (lam * TAU_T * sum[1]) / st.beta : Infinity];
+      return [lam * TAU_F * sum[0], st.beta > 0 ? (lam * TAU_T * sum[1]) / st.beta : null];
+    }
+    function finalState(res) {
+      if (!res.trace) return { rt: vid.items.map(it => it.r), b: res.b, lines: null, label: '' };
+      const n = res.trace.length, last = res.trace[n - 1];
+      return { rt: toDisplay(last.rt), b: res.b, lines: lineDisplay(last.lam), label: n > 1 ? `iteration ${n} / ${n}` : '' };
     }
 
     function layout() {
       const W = box.clientWidth;
-      const H = 380;
+      const H = 408;
       const svg = svgIn(box, W, H);
       const sw = W / NF;
       const L = {
-        rel: [{ y: 22, h: 78 }, { y: 120, h: 44 }],
-        tok: [{ y: 214, h: 96 }, { y: 330, h: 44 }],
+        rel: [{ y: 30, h: 92 }, { y: 150, h: 46 }],
+        tok: [{ y: 240, h: 92 }, { y: 356, h: 44 }],
       };
-      text(svg, 0, 10, 'Relevance  ·  drag to edit', 'lane');
-      text(svg, 0, 196, 'Tokens allocated', 'lane');
+      const relEnd = L.rel[1].y + L.rel[1].h + 12;
+      text(svg, 0, 10, 'Relevance  ·  √ scale  ·  drag to edit', 'lane');
+      text(svg, 0, 222, 'Tokens allocated', 'lane');
       const laneName = ['frames', 'subtitles'];
-      const g = { relOut: [], relFill: [], tok: [] };
+      const g = { relOut: [], relFill: [], relTop: [], tok: [] };
       [0, 1].forEach(mod => {
         [L.rel[mod], L.tok[mod]].forEach(ln => {
           S('line', { x1: 0, x2: W, y1: ln.y + ln.h + 0.5, y2: ln.y + ln.h + 0.5, stroke: css('--axis') }, svg);
@@ -182,91 +193,102 @@
         text(svg, W, L.tok[mod].y - 4, `${laneName[mod]} · max ${mod ? BMAX_T : BMAX_F}`, 'lane', { 'text-anchor': 'end' });
       });
       vid.items.forEach((it, i) => {
-        const x = it.slot * sw + 1, w = it.span * sw - 2;
+        const x = it.slot * sw + 1, w = Math.max(1, it.span * sw - 2);
         const col = css(it.mod ? '--text' : '--frame');
-        g.relFill[i] = S('rect', { x, width: Math.max(1, w), y: 0, height: 0, fill: col, opacity: 0.8, rx: 2 }, svg);
+        g.relFill[i] = S('rect', { x, width: w, y: 0, height: 0, fill: col, rx: 2 }, svg);
+        g.relTop[i] = S('rect', { x, width: w, y: 0, height: 0, fill: col, opacity: 0.92, rx: 1 }, svg);
         g.relOut[i] = S('rect', { x: x + 0.5, width: Math.max(1, w - 1), y: 0, height: 0, fill: 'none', stroke: col, 'stroke-width': 1, opacity: 0.55, rx: 2 }, svg);
-        g.tok[i] = S('rect', { x, width: Math.max(1, w), y: 0, height: 0, fill: col, rx: 2 }, svg);
+        g.tok[i] = S('rect', { x, width: w, y: 0, height: 0, fill: col, rx: 2 }, svg);
       });
-      g.lines = [0, 1].map(mod => {
+      g.lines = [0, 1].map(() => {
         const gg = S('g', {}, svg);
         const ln = S('line', { x1: 0, x2: W, stroke: css('--ink'), 'stroke-width': 1.5 }, gg);
-        const lb = text(gg, 4, 0, 'λτ', 'ax', { fill: css('--ink') });
+        const lb = text(gg, 5, 0, 'λτ', 'ax', { fill: css('--ink'), style: `paint-order:stroke;stroke:${css('--surface')};stroke-width:3.5px;stroke-linejoin:round;font-weight:600` });
         return { gg, ln, lb };
       });
-      g.iter = text(svg, 132, 196, '', 'lane', { fill: css('--frame') });
+      g.iter = text(svg, 132, 222, '', 'lane', { fill: css('--frame'), style: 'text-transform:none' });
 
-      // interaction: hover columns, drag to paint relevance
-      const hit = S('rect', { x: 0, y: 0, width: W, height: H, fill: 'transparent' }, svg);
+      // interaction: hover columns; drag in the relevance lanes to edit relevance
+      const hover = S('rect', { x: 0, y: relEnd, width: W, height: H - relEnd, fill: 'transparent' }, svg);
+      const hit = S('rect', { x: 0, y: 0, width: W, height: relEnd, fill: 'transparent', style: 'touch-action:none;cursor:ns-resize' }, svg);
+      const local = ev => { const r = svg.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
       const itemAt = (px, py) => {
         const slot = Math.max(0, Math.min(NF - 1, Math.floor(px / sw)));
-        if (py >= L.rel[1].y - 8 && py < 190) return NF + Math.floor(slot / 2);
-        if (py >= L.tok[1].y - 8) return NF + Math.floor(slot / 2);
-        return slot;
+        const sub = (py >= L.rel[1].y - 10 && py < relEnd) || py >= L.tok[1].y - 10;
+        return sub ? NF + Math.floor(slot / 2) : slot;
+      };
+      const tipFor = ev => {
+        const [px, py] = local(ev);
+        const i = itemAt(px, py), it = vid.items[i], cur = target || view;
+        const name = it.mod ? `Subtitle ${i - NF + 1}` : `Frame ${i + 1}`;
+        const disc = cur && cur.lines ? `<br><span class="k">after redundancy discount</span> ${cur.rt[i].toFixed(2)}` : '';
+        showTip(`<b>${name}</b> <span class="k">· scene ${it.scene + 1}</span><br><span class="k">relevance</span> ${it.r.toFixed(2)}${disc}<br><span class="k">tokens</span> ${Math.floor((cur ? cur.b[i] : 0) + 1e-9)} / ${it.bmax}`, ev);
       };
       let painting = false;
-      const local = ev => { const r = svg.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; };
       const paint = ev => {
         const [px, py] = local(ev);
-        const mod = py >= L.rel[1].y - 8 ? 1 : 0;
+        const mod = py >= L.rel[1].y - 10 ? 1 : 0;
         const ln = L.rel[mod];
         const slot = Math.max(0, Math.min(NF - 1, Math.floor(px / sw)));
         const i = mod ? NF + Math.floor(slot / 2) : slot;
-        vid.items[i].r = Math.max(0.02, Math.min(1, (ln.y + ln.h - py) / ln.h));
-        update(false);
+        const hgt = Math.max(0, Math.min(1, (ln.y + ln.h - py) / ln.h));
+        vid.items[i].r = Math.max(0.02, hgt * hgt); // invert the square-root scale
+        update('live');
       };
-      hit.addEventListener('pointerdown', ev => {
-        const [, py] = local(ev);
-        if (py > 190) return;
-        painting = true; hit.setPointerCapture(ev.pointerId); hideTip(); paint(ev);
-      });
-      hit.addEventListener('pointermove', ev => {
-        if (painting) return paint(ev);
-        const [px, py] = local(ev);
-        const i = itemAt(px, py);
-        const it = vid.items[i];
-        const b = view ? view.b[i] : 0;
-        const name = it.mod ? `Subtitle ${i - NF + 1}` : `Frame ${i + 1}`;
-        const disc = view && view.rt ? `<br><span class="k">after redundancy discount</span> ${view.rt[i].toFixed(2)}` : '';
-        showTip(`<b>${name}</b> <span class="k">· scene ${it.scene + 1}</span><br><span class="k">relevance</span> ${it.r.toFixed(2)}${disc}<br><span class="k">tokens</span> ${Math.round(b)} / ${it.bmax}`, ev);
-      });
-      hit.addEventListener('pointerup', () => { if (painting) { painting = false; update(true); } });
+      hit.addEventListener('pointerdown', ev => { painting = true; touched = true; hit.setPointerCapture(ev.pointerId); hideTip(); paint(ev); });
+      hit.addEventListener('pointermove', ev => (painting ? paint(ev) : tipFor(ev)));
+      const endPaint = () => { painting = false; };
+      hit.addEventListener('pointerup', endPaint);
+      hit.addEventListener('pointercancel', endPaint);
       hit.addEventListener('pointerleave', hideTip);
+      hover.addEventListener('pointermove', tipFor);
+      hover.addEventListener('pointerleave', hideTip);
       ui.g = g; ui.L = L;
     }
 
-    function paintView(vw, iterLabel) {
+    function paintView(vw) {
       const { g, L } = ui;
       vid.items.forEach((it, i) => {
-        const rl = L.rel[it.mod], tl = L.tok[it.mod];
-        const ro = Math.min(1, it.r) * rl.h;
-        g.relOut[i].setAttribute('y', rl.y + rl.h - ro); g.relOut[i].setAttribute('height', ro);
-        const rf = Math.min(1, vw.rt ? vw.rt[i] : it.r) * rl.h;
-        g.relFill[i].setAttribute('y', rl.y + rl.h - rf); g.relFill[i].setAttribute('height', Math.max(0, rf));
+        const rl = L.rel[it.mod], tl = L.tok[it.mod], base = rl.y + rl.h;
+        const ro = sq(it.r) * rl.h;
+        g.relOut[i].setAttribute('y', base - ro); g.relOut[i].setAttribute('height', ro);
+        const rf = sq(vw.rt[i]) * rl.h;
+        const thr = vw.lines && vw.lines[it.mod] != null ? sq(vw.lines[it.mod]) * rl.h : null;
+        g.relFill[i].setAttribute('y', base - rf); g.relFill[i].setAttribute('height', rf);
+        // with a threshold, the part of a bar below it is pale and the part above it, which becomes tokens, is solid
+        g.relFill[i].setAttribute('opacity', thr == null ? 0.8 : 0.3);
+        const top = thr == null ? 0 : Math.max(0, rf - thr);
+        g.relTop[i].setAttribute('y', base - rf); g.relTop[i].setAttribute('height', top);
         const th = Math.min(1, vw.b[i] / it.bmax) * tl.h;
         g.tok[i].setAttribute('y', tl.y + tl.h - th); g.tok[i].setAttribute('height', Math.max(0, th));
       });
       [0, 1].forEach(mod => {
         const ln = g.lines[mod];
-        if (!vw.lines || !isFinite(vw.lines[mod])) { ln.gg.style.display = 'none'; return; }
+        if (!vw.lines || vw.lines[mod] == null) { ln.gg.style.display = 'none'; return; }
         ln.gg.style.display = '';
         const rl = L.rel[mod];
-        const y = rl.y + rl.h - Math.min(1.08, vw.lines[mod]) * rl.h;
+        const y = rl.y + rl.h - sq(vw.lines[mod]) * rl.h;
         ln.ln.setAttribute('y1', y); ln.ln.setAttribute('y2', y);
-        ln.lb.setAttribute('y', y - 4);
+        ln.lb.setAttribute('y', y - 5);
       });
-      g.iter.textContent = iterLabel || '';
+      g.iter.textContent = vw.label || '';
     }
 
-    function stats(b) {
+    // the left column follows the state on screen (an iterate while the animation runs)
+    function liveStats(s) {
       const { items, Sbase } = vid;
-      const used = b.reduce((a, c) => a + c, 0);
-      const fr = b.slice(0, NF).filter(x => x > 0).length, su = b.slice(NF).filter(x => x > 0).length;
+      const fl = s.b.map(x => Math.floor(x + 1e-9));
+      const used = fl.reduce((a, c) => a + c, 0);
+      const fr = fl.slice(0, NF).filter(x => x > 0).length, su = fl.slice(NF).filter(x => x > 0).length;
       $('#play-stats').innerHTML =
         `<dt>Tokens used</dt><dd>${fmtInt(used)} / ${fmtInt(st.B)}</dd>` +
         `<dt>Frames with tokens</dt><dd>${fr} of ${NF}</dd>` +
         `<dt>Subtitles with tokens</dt><dd>${su} of ${NS}</dd>` +
-        `<dt>Objective J</dt><dd>${objective(items, Sbase, b, st.eta, st.beta).toFixed(3)}</dd>`;
+        `<dt>Objective J</dt><dd>${objective(items, Sbase, s.b, st.eta, st.beta).toFixed(3)}</dd>`;
+    }
+    // the right column compares the final allocation of every method
+    function compare() {
+      const { items, Sbase } = vid;
       const names = { topk: 'Top-K', uniform: 'Uniform', wf: 'Water-filling', lembas: 'Lembas' };
       const Js = Object.keys(names).map(k => [k, objective(items, Sbase, compute(k).b, st.eta, st.beta)]);
       const max = Math.max(...Js.map(x => x[1]), 1e-9);
@@ -274,53 +296,86 @@
         `<div class="lb-cmp-row${k === st.method ? ' me' : ''}"><span>${names[k]}</span><span class="track"><b style="width:${Math.max(0, (J / max) * 100)}%"></b></span><span>${J.toFixed(3)}</span></div>`).join('');
     }
 
-    function update(animate) {
-      if (anim) cancelAnimationFrame(anim);
-      const res = compute(st.method);
-      const final = res.trace
-        ? { rt: toDisplay(res.trace[res.trace.length - 1].rt), b: res.b, lines: lineDisplay(res.trace[res.trace.length - 1].lam) }
-        : { rt: null, b: res.b, lines: null };
-      stats(res.b);
-      if (!animate || reduceMotion) {
-        view = final;
-        paintView(final, res.trace && res.trace.length > 1 ? `iteration ${res.trace.length} / ${res.trace.length}` : '');
-        return;
-      }
-      const from = view || { b: new Array(vid.items.length).fill(0), rt: null };
+    // Scripted animation: lambda decreases until the water-filling allocation meets the budget,
+    // then the Frank-Wolfe iterations follow. Returns a function of time that yields the state to show.
+    function solverScript(res, skipPour) {
+      const tr = res.trace, items = vid.items, first = tr[0];
+      const POUR = skipPour ? 0 : 1100;
+      const dur = k => (k < 5 ? 300 : 90);
+      const end = [];
+      tr.reduce((acc, _, k) => (end[k] = acc + dur(k)), POUR);
       const t0 = performance.now();
-      if (!res.trace) {
-        const step = now => {
-          const p = Math.min(1, (now - t0) / 450), e = 1 - Math.pow(1 - p, 3);
-          const vw = { rt: null, lines: null, b: final.b.map((x, i) => from.b[i] + (x - from.b[i]) * e) };
-          paintView(vw); view = vw;
-          if (p < 1) anim = requestAnimationFrame(step); else view = final;
-        };
-        anim = requestAnimationFrame(step);
-        return;
-      }
-      // pour: lower the water level from the top to the first iteration's level
-      const tr = res.trace, POUR = 900, ITER = 80;
-      const first = tr[0];
-      const items = vid.items;
-      const step = now => {
+      const rt0 = toDisplay(first.rt);
+      return now => {
         const el = now - t0;
-        let vw, label;
         if (el < POUR) {
-          const p = el / POUR, e = 1 - Math.pow(1 - p, 2);
-          const lam = Math.exp(Math.log(first.lam0) + (Math.log(first.lam) - Math.log(first.lam0)) * e);
+          const p = el / POUR, e = p * p * (3 - 2 * p);
+          const sl = Math.sqrt(first.lam0) + (Math.sqrt(first.lam) - Math.sqrt(first.lam0)) * e; // even speed on the square-root scale
+          const lam = sl * sl;
           const b = first.rt.map((r, i) => Math.min(items[i].bmax, Math.max(0, Math.sqrt(Math.max(0, r) * items[i].tau / lam) - items[i].tau)));
-          vw = { rt: toDisplay(first.rt), b, lines: lineDisplay(lam) };
-          label = 'pouring: lowering λ';
-        } else {
-          const k = Math.min(tr.length - 1, Math.floor((el - POUR) / ITER));
-          vw = { rt: toDisplay(tr[k].rt), b: tr[k].b, lines: lineDisplay(tr[k].lam) };
-          label = tr.length > 1 ? `iteration ${k + 1} / ${tr.length}` : '';
-          if (k === tr.length - 1) { view = final; paintView(final, label); return; }
+          return { s: { rt: rt0, b, lines: lineDisplay(lam), label: 'water-filling: decreasing λ' }, done: false };
         }
-        view = vw; paintView(vw, label);
-        anim = requestAnimationFrame(step);
+        let k = tr.findIndex((_, i) => el < end[i]);
+        if (k < 0 || k === tr.length - 1) return { s: finalState(res), done: true };
+        return { s: { rt: toDisplay(tr[k].rt), b: tr[k].b, lines: lineDisplay(tr[k].lam), label: `iteration ${k + 1} / ${tr.length}` }, done: false };
       };
-      anim = requestAnimationFrame(step);
+    }
+
+    const mixTo = (a, b, k) => a + (b - a) * k;
+    function frame(now) {
+      raf = 0;
+      const dt = lastT ? Math.min(64, now - lastT) : 16;
+      lastT = now;
+      if (script) {
+        const r = script(now);
+        target = r.s;
+        if (r.done) script = null;
+        liveStats(target);
+      }
+      let far = false;
+      if (!view || reduceMotion) view = { rt: target.rt.slice(), b: target.b.slice(), lines: target.lines && target.lines.slice(), label: target.label };
+      else {
+        const k = 1 - Math.exp(-dt / 55);
+        for (let i = 0; i < target.b.length; i++) {
+          view.rt[i] = mixTo(view.rt[i], target.rt[i], k);
+          view.b[i] = mixTo(view.b[i], target.b[i], k);
+          if (Math.abs(view.b[i] - target.b[i]) > 0.4 || Math.abs(view.rt[i] - target.rt[i]) > 0.002) far = true;
+        }
+        if (!target.lines) view.lines = null;
+        else if (!view.lines) view.lines = target.lines.slice();
+        else {
+          view.lines = target.lines.map((x, m) => {
+            const from = view.lines[m];
+            if (x == null || from == null) return x;
+            const y = mixTo(Math.min(from, 1.2), Math.min(x, 1.2), k);
+            if (Math.abs(y - Math.min(x, 1.2)) > 0.002) far = true;
+            return y;
+          });
+        }
+        view.label = target.label;
+        if (!far && !script) view = { rt: target.rt.slice(), b: target.b.slice(), lines: target.lines && target.lines.slice(), label: target.label };
+      }
+      paintView(view);
+      if (script || far) raf = requestAnimationFrame(frame); else lastT = 0;
+    }
+    const kick = () => { if (!raf) raf = requestAnimationFrame(frame); };
+
+    // mode 'live': a slider or a relevance bar moved, so show the solution at once (eased, never replayed).
+    // mode 'play': play the solver from an empty allocation. mode 'method': the method changed from `prev`.
+    function update(mode, prev) {
+      const res = compute(st.method);
+      compare();
+      script = null;
+      if (res.trace && !reduceMotion) {
+        if (mode === 'play') script = solverScript(res, false);
+        else if (mode === 'method') {
+          const fromSolver = prev === 'wf' || prev === 'lembas';
+          if (st.method === 'lembas' && prev === 'wf') script = solverScript(res, true); // continue from iteration 1
+          else if (!fromSolver) script = solverScript(res, false);
+        }
+      }
+      if (!script) { target = finalState(res); liveStats(target); }
+      kick();
     }
 
     function syncOutputs() {
@@ -329,24 +384,23 @@
       out('#play-beta-out', st.beta.toFixed(2));
     }
 
-    st.method = seg($('#play-method'), 'm', m => { st.method = m; update(true); }) || 'lembas';
+    st.method = seg($('#play-method'), 'm', m => { const prev = st.method; st.method = m; touched = true; if (m !== prev) update('method', prev); }) || 'lembas';
     [['#play-B', 'B'], ['#play-eta', 'eta'], ['#play-beta', 'beta']].forEach(([id, k]) => {
       const el = $(id);
       st[k] = +el.value;
-      el.addEventListener('input', () => { st[k] = +el.value; syncOutputs(); update(false); });
-      el.addEventListener('change', () => update(true));
+      el.addEventListener('input', () => { st[k] = +el.value; touched = true; syncOutputs(); update('live'); });
     });
-    $('#play-replay').addEventListener('click', () => { view = null; update(true); });
-    $('#play-new').addEventListener('click', () => { st.seed += 1; vid = makeVideo(st.seed); view = null; layout(); update(true); });
+    $('#play-replay').addEventListener('click', () => { touched = true; update('play'); });
+    $('#play-new').addEventListener('click', () => { touched = true; st.seed += 1; vid = makeVideo(st.seed); layout(); update('play'); });
     syncOutputs();
     layout();
-    update(false);
-    redraws.push(() => { layout(); update(false); });
+    update('live');
+    redraws.push(() => { layout(); if (view) paintView(view); update('live'); });
 
-    // play the pour once, when the playground first scrolls into view
+    // play the solver once, when the playground first scrolls into view and has not been touched yet
     if ('IntersectionObserver' in window && !reduceMotion) {
       const io = new IntersectionObserver(es => {
-        if (es.some(e => e.isIntersecting)) { io.disconnect(); view = null; update(true); }
+        if (es.some(e => e.isIntersecting)) { io.disconnect(); if (!touched) update('play'); }
       }, { threshold: 0.4 });
       io.observe(box);
     }
@@ -367,7 +421,7 @@
     const scenes = Array.from({ length: N }, (_, i) => Math.floor(i / 3));
     const sv = Array.from({ length: 8 }, () => Array.from({ length: DIM }, gauss));
     const emb = scenes.map(s => { const a = sv[s].map(x => x + 0.45 * gauss()); const n = Math.hypot(...a); return a.map(x => x / n); });
-    const Sb = emb.map(a => emb.map(c => Math.max(0, a.reduce((t, x, d) => t + x * c[d], 0))));
+    const Sb = emb.map(a => emb.map(c => a.reduce((t, x, d) => t + x * c[d], 0)));
     const noise = Array.from({ length: N }, () => 0.04 * rnd());
     const allocs = TURNS.map(T => {
       const items = Array.from({ length: N }, (_, i) => {
@@ -388,41 +442,58 @@
     const turnsSeg = $('#mt-turns');
     turnsSeg.innerHTML = TURNS.map((_, i) => `<button type="button" data-t="${i}" aria-pressed="${i === 0}">Turn ${i + 1}</button>`).join('');
 
+    // pre[s][i]: tokens of frame i prefilled at turn s. They stay in the KV cache for every later turn.
+    const pre = allocs.map((b, t) => b.map((x, i) => Math.max(0, x - cache[t][i])));
+    let drawn = -1;
+
     function drawMT() {
-      const W = mtBox.clientWidth, H = 200;
+      const W = mtBox.clientWidth, H = 210;
       const m = { t: 10, b: 24, l: 34 };
       const ih = H - m.t - m.b, sw = (W - m.l) / N;
       const y = tok => m.t + ih - (tok / BM) * ih;
       const svg = svgIn(mtBox, W, H);
-      svg.setAttribute('aria-label', `Tokens per frame at turn ${turn + 1}`);
+      svg.setAttribute('aria-label', `Evidence tokens per frame in the context at turn ${turn + 1}`);
       [0, 128, 256].forEach(tk => {
         S('line', { x1: m.l, x2: W, y1: y(tk), y2: y(tk), stroke: css(tk ? '--line' : '--axis') }, svg);
         text(svg, m.l - 6, y(tk) + 4, String(tk), 'ax', { 'text-anchor': 'end' });
       });
       text(svg, m.l, H - 6, 'frames over time →', 'ax');
-      const b = allocs[turn], prev = cache[turn];
+      const b = allocs[turn];
+      const fresh = turn !== drawn; // animate the new prefill only when the turn changes
       for (let i = 0; i < N; i++) {
         const x = m.l + i * sw + 1, w = Math.max(1, sw - 2);
-        const reused = Math.min(b[i], prev[i]), fresh = Math.max(0, b[i] - prev[i]);
-        if (prev[i] > b[i]) S('rect', { x: x + 0.75, y: y(prev[i]), width: Math.max(1, w - 1.5), height: y(b[i]) - y(prev[i]), fill: 'none', stroke: css('--axis'), 'stroke-width': 1.5, rx: 2 }, svg);
-        if (reused > 0) S('rect', { x, y: y(reused), width: w, height: y(0) - y(reused), fill: css('--frame-2'), rx: 2 }, svg);
-        if (fresh > 0) S('rect', { x, y: y(reused + fresh), width: w, height: Math.max(0, y(reused) - y(reused + fresh) - (reused > 0 ? 2 : 0)), fill: css('--frame'), rx: 2 }, svg);
+        // one segment per turn that prefilled tokens of this frame, stacked in the order they were appended
+        let c = 0;
+        const parts = [];
+        for (let s = 0; s <= turn; s++) {
+          const p = pre[s][i];
+          if (p <= 0) continue;
+          const y1 = y(c), y0 = y(c + p), gap = c > 0 && y1 - y0 > 3 ? 1.5 : 0;
+          const r = S('rect', { x, y: y0, width: w, height: Math.max(0.5, y1 - y0 - gap), fill: css(s === turn ? '--frame' : '--frame-2'), rx: 1.5 }, svg);
+          if (s === turn && fresh) r.setAttribute('class', 'lb-new');
+          parts.push(`<br><span class="k">prefilled at turn ${s + 1}${s === turn ? ' (new)' : ''}</span> ${p}`);
+          c += p;
+        }
+        // the allocation requested at this turn; tokens above it stay cached from earlier turns
+        if (b[i] > 0) S('line', { x1: x - 0.5, x2: x + w + 0.5, y1: y(b[i]), y2: y(b[i]), stroke: css('--ink'), 'stroke-width': 1.5 }, svg);
         const hit = S('rect', { x: m.l + i * sw, y: m.t, width: sw, height: ih, fill: 'transparent' }, svg);
-        hit.addEventListener('pointermove', ev => showTip(`<b>Frame ${i + 1}</b><br><span class="k">tokens this turn</span> ${b[i]}<br><span class="k">reused from cache</span> ${reused}<br><span class="k">new prefill</span> ${fresh}<br><span class="k">in cache before</span> ${prev[i]}`, ev));
+        hit.addEventListener('pointermove', ev => showTip(`<b>Frame ${i + 1}</b><br><span class="k">allocated at this turn</span> ${b[i]}${parts.join('')}<br><span class="k">in the context</span> ${c}`, ev));
         hit.addEventListener('pointerleave', hideTip);
       }
-      // totals so far
+      drawn = turn;
+      // cumulative prefill up to this turn, with and without KV-cache reuse
       let naive = 0, inc = 0;
       for (let t = 0; t <= turn; t++) {
         naive += allocs[t].reduce((a, c) => a + c, 0);
-        inc += allocs[t].reduce((a, c, i) => a + Math.max(0, c - cache[t][i]), 0);
+        inc += pre[t].reduce((a, c) => a + c, 0);
       }
       const max = allocs.reduce((a, bb) => a + bb.reduce((x, y2) => x + y2, 0), 0);
-      const pNow = b.reduce((a, c, i) => a + Math.max(0, c - prev[i]), 0);
+      const pNow = pre[turn].reduce((a, c) => a + c, 0);
+      const fmt = n => n.toLocaleString('en-US');
       $('#mt-totals').innerHTML =
-        `<div class="lb-total"><span>Prefill this turn</span><span class="track"><b style="width:${(pNow / BT) * 100}%;background:var(--frame)"></b></span><span>${pNow} / ${BT}</span></div>` +
-        `<div class="lb-total"><span>Total, re-prefill each turn</span><span class="track"><b style="width:${(naive / max) * 100}%;background:var(--base)"></b></span><span>${naive.toLocaleString('en-US')}</span></div>` +
-        `<div class="lb-total"><span><b>Total, Lembas incremental</b></span><span class="track"><b style="width:${(inc / max) * 100}%;background:var(--frame)"></b></span><span><b>${inc.toLocaleString('en-US')}</b></span></div>`;
+        `<div class="lb-total"><span>Prefill at this turn</span><span class="track"><b style="width:${(pNow / BT) * 100}%;background:var(--frame)"></b></span><span>${pNow} / ${BT}</span></div>` +
+        `<div class="lb-total"><span>Cumulative prefill, without reuse</span><span class="track"><b style="width:${(naive / max) * 100}%;background:var(--base)"></b></span><span>${fmt(naive)}</span></div>` +
+        `<div class="lb-total"><span><b>Cumulative prefill, incremental</b></span><span class="track"><b style="width:${(inc / max) * 100}%;background:var(--frame)"></b></span><span><b>${fmt(inc)}</b></span></div>`;
       $$('li', chat).forEach((li, i) => { li.classList.toggle('on', i === turn); li.classList.toggle('future', i > turn); });
       $$('button', turnsSeg).forEach((bt, i) => bt.setAttribute('aria-pressed', String(i === turn)));
     }

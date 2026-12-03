@@ -19,6 +19,9 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1920, height: 1080, deviceScaleFactor: 1 });
 await page.goto(pathToFileURL(path.join(here, 'render.html')).href, { waitUntil: 'networkidle0' });
 await page.waitForFunction('window.READY === true');
+// The fonts come from Google Fonts. Without them the canvas falls back silently, so stop instead.
+const fonts = await page.evaluate(() => document.fonts.check('60px "Instrument Serif"') && document.fonts.check('500 20px "IBM Plex Mono"'));
+if (!fonts) { console.error('fonts did not load (network?); not rendering'); await browser.close(); process.exit(1); }
 const duration = await page.evaluate('LembasHero.DURATION');
 const canvas = await page.$('canvas');
 
@@ -44,7 +47,7 @@ for (let f = 0; f < total; f++) {
 }
 ff.stdin.end();
 await new Promise(r => ff.on('close', r));
-await page.evaluate(t => window.renderAt(t), 17.6);
+await page.evaluate(() => window.renderAt(LembasHero.videoTime(20.5))); // the Lembas scene, on the scene clock
 await canvas.screenshot({ path: path.join(media, 'lembas-overview-poster.jpg'), type: 'jpeg', quality: 85 });
 console.log(`\nwrote ${out}`);
 await browser.close();
