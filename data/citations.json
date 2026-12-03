@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "sources": [
   "gs",
   "s2",
   "oa"
  ],
  "totals": {
-  "citations": 57,
+  "citations": 58,
   "h": 3,
   "i10": 1
  },
@@ -26,8 +26,8 @@
   "paper3": {
    "gs": 2,
    "s2": 2,
-   "oa": 1,
-   "combined": 3
+   "oa": 2,
+   "combined": 4
   },
   "paper2": {
    "gs": 4,
@@ -298,6 +298,10 @@
     {
      "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
      "doi": "https://doi.org/10.48550/arxiv.2609.20723"
+    },
+    {
+     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
+     "doi": "https://doi.org/10.20944/preprints202612.0175.v1"
     }
    ],
    "paper2": [
@@ -352,6 +356,10 @@
      "doi": "https://doi.org/10.48550/arxiv.2610.06668"
     },
     {
+     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+     "doi": "https://doi.org/10.48550/arxiv.2611.18856"
+    },
+    {
      "title": "Grounding LLMs in Scientific Discovery via Embodied Actions",
      "doi": "https://doi.org/10.48550/arxiv.2602.20639"
     },
@@ -362,10 +370,6 @@
     {
      "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
      "doi": "https://doi.org/10.48550/arxiv.2610.26861"
-    },
-    {
-     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
-     "doi": "https://doi.org/10.48550/arxiv.2611.18856"
     },
     {
      "title": "Large language model assisted human-AI collaborative development of analytical inverse kinematics solvers for robot manipulators",
@@ -384,6 +388,10 @@
      "doi": "https://doi.org/10.48550/arxiv.2605.09481"
     },
     {
+     "title": "Large Language Models and their awareness of mechanics and spatial geometry",
+     "doi": "https://doi.org/10.1016/j.cma.2026.119625"
+    },
+    {
      "title": "PLE: Physical-Engineering's Last Exam",
      "doi": "https://doi.org/10.48550/arxiv.2610.30537"
     },
@@ -396,16 +404,16 @@
      "doi": "https://doi.org/10.48550/arxiv.2608.07004"
     },
     {
-     "title": "Large Language Models and their Awareness of Mechanics and Spatial Geometry",
-     "doi": "https://doi.org/10.48550/arxiv.2608.14615"
-    },
-    {
      "title": "Vibe Building",
      "doi": "https://doi.org/10.48550/arxiv.2610.08156"
     },
     {
      "title": "Alleviating Overconfidence in Long-Tailed Time Series Classification with Hierarchical Reverse Distillation",
      "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729952"
+    },
+    {
+     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
     },
     {
      "title": "AnalogSAGE: Self-evolving Analog Design Multi-Agents with Stratified Memory and Grounded Experience",
@@ -458,10 +466,6 @@
     {
      "title": "Mechanistic Critics for Sample-Efficient NPU Design-Space Exploration",
      "doi": "https://doi.org/10.48550/arxiv.2611.24733"
-    },
-    {
-     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
-     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
     },
     {
      "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
