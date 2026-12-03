@@ -1,6 +1,6 @@
 // Typeset the equations shown in the overview animation with KaTeX and save them as transparent PNGs
 // in media/eq-*.png, where hero.js loads them. Needs Google Chrome and puppeteer-core:
-//   node research/video-rag/video/formulas.mjs
+//   node research/lembas/video/formulas.mjs
 import puppeteer from 'puppeteer-core';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';

@@ -1,7 +1,7 @@
 /* Lembas overview animation.
  *
  * A deterministic canvas scene: draw(ctx, t) paints the frame at time t (seconds), so the same
- * code previews live in render.html and renders to research/video-rag/media/lembas-overview.mp4
+ * code previews live in render.html and renders to research/lembas/media/lembas-overview.mp4
  * through render.mjs. The frames and the retained-token masks come from Figure 2 of the paper
  * (question: "What is the color of the pneumatic air gun?"). The 8 x 4 grid over each frame is a
  * coarse view of its visual tokens. Top-K processes K = 8 frames at their full token count; Lembas

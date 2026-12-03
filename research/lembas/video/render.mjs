@@ -1,7 +1,7 @@
 // Render the Lembas overview animation (hero.js) to media/lembas-overview.mp4.
 //
 // Needs Google Chrome, ffmpeg, and puppeteer-core (npm i puppeteer-core). From the repo root:
-//   node research/video-rag/video/render.mjs [--fps 30] [--still 17.5]
+//   node research/lembas/video/render.mjs [--fps 30] [--still 17.5]
 // --still T writes a single PNG of time T (for checking a frame) instead of the video.
 import puppeteer from 'puppeteer-core';
 import { spawn } from 'node:child_process';

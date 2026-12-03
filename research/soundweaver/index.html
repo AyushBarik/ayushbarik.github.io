@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving</title>
-  <meta name="description" content="SoundWeaver makes text-to-audio (T2A) diffusion models generate audio faster, with no retraining. Instead of starting every request from pure noise, it stitches together segments of cached audio clips that match the new prompt, then starts diffusion partway through so the early denoising steps...">
-  <meta name="keywords" content="text-to-audio, audio diffusion, diffusion serving, inference acceleration, warm-start, caching">
+  <meta name="description" content="SoundWeaver is a training-free framework that accelerates text-to-audio diffusion by composing an acoustic prior from segments of cached audios and warm-starting diffusion from an intermediate noise level. It achieves a 1.48-3.74x generation speedup with a 1K-clip cache while preserving or improving generation quality.">
+  <meta name="keywords" content="SoundWeaver, text-to-audio, audio diffusion, diffusion serving, inference acceleration, warm-start, Acoustic Composition Graph, contextual bandit, caching">
   <link rel="canonical" href="https://ayushbarik.github.io/research/soundweaver/">
 
   <!-- Bibliographic metadata read by Google Scholar and reference managers -->
@@ -25,9 +25,10 @@
   <!-- Link previews -->
   <meta property="og:type" content="article">
   <meta property="og:title" content="SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving">
-  <meta property="og:description" content="SoundWeaver makes text-to-audio (T2A) diffusion models generate audio faster, with no retraining. Instead of starting every request from pure noise, it stitches together segments of cached audio clips that match the new prompt, then starts diffusion partway through so the early denoising steps...">
+  <meta property="og:description" content="SoundWeaver is a training-free framework that accelerates text-to-audio diffusion by composing an acoustic prior from segments of cached audios and warm-starting diffusion from an intermediate noise level. It achieves a 1.48-3.74x generation speedup with a 1K-clip cache while preserving or improving generation quality.">
   <meta property="og:url" content="https://ayushbarik.github.io/research/soundweaver/">
-  <meta property="og:image" content="https://ayushbarik.github.io/assets/soundweaver-paper.png">
+  <meta property="og:image" content="https://ayushbarik.github.io/research/soundweaver/media/soundweaver-overview-poster.jpg">
+  <meta property="og:video" content="https://ayushbarik.github.io/research/soundweaver/media/soundweaver-overview.mp4">
   <meta name="twitter:card" content="summary_large_image">
 
   <script type="application/ld+json">
@@ -78,13 +79,19 @@
 }
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
   <link rel="stylesheet" href="../../css/styles.css?v=35">
+  <link rel="stylesheet" href="../lembas/lembas.css?v=3">
+  <link rel="stylesheet" href="soundweaver.css?v=3">
   <link rel="icon" href="../../assets/favicon_io/favicon.ico" type="image/x-icon">
   <link rel="icon" href="../../assets/favicon_io/favicon-16x16.png" type="image/png" sizes="16x16">
   <link rel="icon" href="../../assets/favicon_io/favicon-32x32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="../../assets/favicon_io/apple-touch-icon.png">
 </head>
-<body>
+<body class="lembas-page sw-page">
 
   <header class="top-nav">
     <div class="nav-container">
@@ -102,39 +109,316 @@
     </div>
   </header>
 
-  <main class="full-width-section paper-page">
-    <article>
-      <h1>SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving</h1>
-      <p class="paper-venue">Preprint, under review</p>
-      <p class="paper-authors"><strong>Ayush Barik<sup>1</sup></strong>, Sofia Stoica<sup>1</sup>, Nikhil Sarda<sup>2</sup>, Arnav Kethana<sup>1</sup>, Abhinav Khanduja<sup>1</sup>, Muchen Xu<sup>1</sup>, Fan Lai<sup>1</sup></p>
-      <p class="paper-affiliations"><sup>1</sup>University of Illinois Urbana-Champaign (UIUC), <sup>2</sup>Assured Intelligence</p>
-      <div class="paper-actions">
-        <a class="arxiv-button" href="https://arxiv.org/abs/2603.07865" target="_blank" rel="noopener" aria-label="arXiv"><img src="../../assets/arxiv-logo.svg" alt="arXiv"></a>
-        <a class="link-button" href="../../assets/papers/soundweaver.pdf" target="_blank" rel="noopener"><span>PDF</span></a>
-        <a class="link-button" href="https://www.semanticscholar.org/paper/a18f85f3e4593a99fcdeede7887d23d88017cabb" target="_blank" rel="noopener"><span>Semantic Scholar</span></a>
+  <!-- ============ Hero ============ -->
+  <section class="lb-hero">
+    <div class="lb-wrap">
+      <p class="lb-kicker">Preprint &middot; under review</p>
+      <h1 class="lb-title">SoundWeaver</h1>
+      <p class="lb-sub">Compositional Warm-Starting for Text-to-Audio Diffusion Serving</p>
+      <p class="lb-authors">
+        <a href="../../index.html">Ayush Barik</a><sup>1</sup>,&ensp;Sofia Stoica<sup>1</sup>,&ensp;Nikhil Sarda<sup>2</sup>,&ensp;Arnav Kethana<sup>1</sup>,&ensp;Abhinav Khanduja<sup>1</sup>,&ensp;Muchen Xu<sup>1</sup>,&ensp;Fan Lai<sup>1</sup>
+      </p>
+      <p class="lb-affil"><sup>1</sup>University of Illinois Urbana-Champaign&ensp;&middot;&ensp;<sup>2</sup>Assured Intelligence</p>
+      <div class="lb-actions">
+        <a class="lb-btn" href="https://arxiv.org/abs/2603.07865" target="_blank" rel="noopener">arXiv</a>
+        <a class="lb-btn" href="https://arxiv.org/pdf/2603.07865" target="_blank" rel="noopener">PDF</a>
+        <a class="lb-btn" href="https://www.semanticscholar.org/paper/a18f85f3e4593a99fcdeede7887d23d88017cabb" target="_blank" rel="noopener">Semantic Scholar</a>
+        <a class="lb-btn" href="#bibtex">BibTeX</a>
+        <a class="lb-btn" href="media/soundweaver-overview.mp4" download>Video (MP4)</a>
       </div>
 
-      <img class="research-figure figure-soundweaver" src="../../assets/soundweaver-paper.png" alt="SoundWeaver overview figure">
+      <figure class="lb-player">
+        <div class="lb-player-frame">
+          <video id="lb-video" src="media/soundweaver-overview.mp4" poster="media/soundweaver-overview-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Overview animation of SoundWeaver. A text-to-audio diffusion model denoises Gaussian noise over 50 sampling steps, and each step is one network evaluation. SoundWeaver instead composes a prior from segments of cached audios, noises it to an intermediate level and denoises from there, which skips the earlier steps. The Acoustic Composition Graph scores cached segments against the prompt, admits transitions between segments whose codec tokens match, and finds the best path by dynamic programming. How many steps to skip is a trade-off: a less noised prior skips more steps but leaves the model less opportunity to revise the prior. The Skip Gater, a contextual bandit, chooses the warm-start step for each request by its estimate of a reward that combines the serving benefit of skipping with output quality, and updates the estimates asynchronously from logged outcomes. The animation ends with the main results."></video>
+        </div>
+        <div class="lb-player-bar">
+          <button type="button" id="lb-vbtn" class="lb-vbtn" aria-label="Pause video">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="i-pause" d="M4 2.5h2.5v11H4zM9.5 2.5H12v11H9.5z"/><path class="i-play" d="M4.5 2.5v11l9-5.5z"/></svg>
+          </button>
+          <div class="lb-chapters" id="lb-chapters">
+            <button type="button" data-t="0" data-end="3.6" style="flex:3.6">Intro</button>
+            <button type="button" data-t="3.6" data-end="15.6" style="flex:12">Diffusion</button>
+            <button type="button" data-t="15.6" data-end="33.1" style="flex:17.5">Idea</button>
+            <button type="button" data-t="33.1" data-end="84.1" style="flex:51">Composing the prior</button>
+            <button type="button" data-t="84.1" data-end="122.7" style="flex:38.6">Skip Gater</button>
+            <button type="button" data-t="122.7" data-end="133.2" style="flex:10.5">Results</button>
+          </div>
+        </div>
+        <figcaption>The animation is a schematic of the method. The spectrogram is the one in Fig. 3 of the paper, and noise is blended over it for illustration; the model denoises a latent. The composition scene runs the path search of Eqs. 2&ndash;5 of the paper on the synthetic cache of the demo below, and the noise schedule and the reward estimates of the Skip Gater are illustrative.</figcaption>
+      </figure>
+    </div>
+  </section>
 
-      <h2>In short</h2>
-      <p>SoundWeaver makes text-to-audio (T2A) diffusion models generate audio faster, with no retraining. Instead of starting every request from pure noise, it stitches together segments of cached audio clips that match the new prompt, then starts diffusion partway through so the early denoising steps can be skipped. An Acoustic Composition Graph picks which cached segments to join so the result fits the prompt and sounds continuous, and a contextual-bandit Skip Gater decides how many steps each request can safely skip. With a cache of only 1,000 clips, SoundWeaver speeds up generation by 1.48&ndash;3.74&times; while also improving audio quality.</p>
+  <nav class="lb-toc" aria-label="Sections">
+    <div class="lb-toc-inner">
+      <a href="#abstract">Abstract</a>
+      <a href="#idea">Motivation</a>
+      <a href="#acg">Composition graph</a>
+      <a href="#gater">Skip Gater</a>
+      <a href="#results">Evaluation</a>
+      <a href="#bibtex">Cite</a>
+    </div>
+  </nav>
 
-      <h2>Abstract</h2>
-      <p>Text-to-audio (T2A) diffusion models generate high-quality audio but require tens of neural function evaluations (NFEs), resulting in substantial inference latency. Existing acceleration methods primarily optimize each generation trajectory independently, even when reusable acoustic structure exists in prior examples. We introduce SoundWeaver, the first training-free framework for compositional cross example acoustic reuse. Rather than generating from pure noise, SoundWeaver constructs a prompt-conditioned acoustic prior from segments distributed across cached audios and warm-starts diffusion from an intermediate noise level. We introduce an Acoustic Composition Graph (ACG), which uses neural codec representations and segment-level identification to identify candidate cross-cache transitions and structured path search to jointly optimize prompt relevance and acoustic continuity. We further establish a warm-start error bound showing how prior quality and diffusion SNR jointly govern the admissible skip depth, motivating an adaptive contextual-bandit Skip Gater that selects the warm-start level for each request. Across T2A diffusion backbones, SoundWeaver achieves 1.48-3.74x generation speedup with only a 1K-clip cache while improving generation quality.</p>
+  <main class="lb-main">
 
-      <h2>Citation</h2>
-      <pre class="bibtex">@article{barik2026soundweaver,
+    <section id="abstract" class="lb-section lb-abstract">
+      <p class="lb-eyebrow">Abstract</p>
+      <p>Text-to-audio (T2A) diffusion models generate high-quality audio but require tens of neural function evaluations (NFEs), resulting in substantial inference latency. Existing acceleration methods primarily optimize each generation trajectory independently, even when reusable acoustic structure exists in prior examples. We introduce SoundWeaver, the first training-free framework for compositional cross-example acoustic reuse. Rather than generating from pure noise, SoundWeaver constructs a prompt-conditioned acoustic prior from segments distributed across cached audios and warm-starts diffusion from an intermediate noise level. To construct this prior, SoundWeaver organizes cached audio segments into an <em>Acoustic Composition Graph</em> (ACG) and applies dynamic programming over it to jointly optimize prompt relevance and acoustic continuity. We further establish a warm-start error bound showing how prior quality and diffusion SNR jointly govern the admissible skip depth, motivating an adaptive contextual-bandit <em>Skip Gater</em> that selects the warm-start level for each request. Across T2A diffusion backbones, SoundWeaver achieves 1.48&ndash;3.74&times; generation speedup with only a 1K-clip cache while improving generation quality.</p>
+    </section>
+
+    <section class="lb-stats" aria-label="Key results">
+      <div class="lb-stat">
+        <div class="lb-stat-num">1.48&ndash;3.74&times;</div>
+        <div class="lb-stat-label">generation speedup over each backbone&rsquo;s own 50-step sampler, with a cache of about 1K audios and no retraining</div>
+      </div>
+      <div class="lb-stat">
+        <div class="lb-stat-num">35.0&thinsp;&rarr;&thinsp;27.5</div>
+        <div class="lb-stat-label">Fr&eacute;chet distance on Stable Audio Open with a real-audio cache (lower is better), while latency falls from 14.66&nbsp;s to 3.92&nbsp;s</div>
+      </div>
+      <div class="lb-stat">
+        <div class="lb-stat-num">~0.1<span> s</span></div>
+        <div class="lb-stat-label">overhead per request for prior construction and warm-start selection, under 3% of vanilla generation time</div>
+      </div>
+    </section>
+
+    <!-- ============ 01 ============ -->
+    <section id="idea" class="lb-section">
+      <p class="lb-eyebrow">01 &middot; Motivation</p>
+      <h2>Reusing acoustic structure across requests</h2>
+      <div class="lb-prose">
+        <p>A text-to-audio (T2A) diffusion model transforms Gaussian noise into an audio latent over tens of sampling steps, conditioned on a text prompt. Each step is one evaluation of the denoising network (an NFE), so generating a single clip can take several seconds on a modern GPU. Most acceleration methods reduce the cost of an individual generation trajectory: distillation into few-step generators, improved solvers, or caching of intermediate features across adjacent timesteps.</p>
+        <p>SoundWeaver exploits a different source of efficiency, the acoustic structure of prior examples. Real-world audio is recurrent (rainfall, footsteps, engines, speech, and combinations of such events), and even a cache of 1K audios frequently contains content that is semantically related to a new prompt. The cache can hold real recordings or audio that the model generated earlier; Section 04 evaluates both. Diffusion warm-starting can exploit it: a related cached audio, the <em>reference</em>, is noised to an intermediate timestep <span class="m">t^*</span> and denoised only from that point onward. The sampling steps before <span class="m">t^*</span> are skipped, and their number is the <em>skip depth</em>.</p>
+        <p>For audio, however, the useful unit of reuse is rarely an entire clip. Semantic relevance is temporally localized: a cached clip may contain only part of the requested event sequence, mix relevant and irrelevant intervals, or differ from the requested duration. Partitioning cached audios into half- and quarter-length segments exposes substantially stronger prompt&ndash;audio alignment than whole clips. SoundWeaver therefore composes the reference from segments of several cached audios, where earlier warm-start systems for image generation reuse a single retrieved sample. The composed reference is called the <em>prior</em> and written <span class="m">\tilde x_0</span>.</p>
+        <p>Composing audio from segments of existing audio has a long history in concatenative synthesis. There, the concatenated sequence is the final output, so poorly matched joins remain audible. SoundWeaver uses the composition only as a prior from which the diffusion model regenerates the output.</p>
+      </div>
+
+      <div class="sw-figrow">
+        <figure class="lb-figure sw-plot">
+          <img src="media/fig-neighbors.svg" alt="Density of CLAP scores for whole clips (mean 0.35), half clips (mean 0.42) and quarter clips (mean 0.44).">
+          <figcaption>Fig. 1 of the paper. Prompt&ndash;audio CLAP scores in a 1K-audio cache. CLAP is a text&ndash;audio encoder, and a higher score means that the audio is better aligned with the prompt. Segmenting the cached audios raises the mean score from 0.35 for whole clips to 0.42 for half-length and 0.44 for quarter-length segments.</figcaption>
+        </figure>
+        <figure class="lb-figure sw-plot">
+          <img src="media/fig-warmstart.png" alt="Diagram of warm-starting: a reference is noised to an intermediate timestep and denoised toward the target distribution, instead of starting from pure noise.">
+          <figcaption>Fig. 2 of the paper. The blue region is the noise distribution <span class="m">p_T(x)</span> and the red region the data distribution <span class="m">p_0(x)</span>. The green trajectory denoises from pure noise <span class="m">x_T</span>. The purple trajectory noises a reference <span class="m">\tilde x_0</span> to <span class="m">\tilde x_{t^*}</span> (dashed) and runs the reverse process only from <span class="m">t^*</span> (solid).</figcaption>
+        </figure>
+      </div>
+
+      <figure class="lb-figure">
+        <img src="../../assets/soundweaver-paper.png" alt="SoundWeaver overview: a prompt arrives, the Acoustic Composition Graph composes segments of cached audios into a prior, the Skip Gater finds the warm-start timestep, and the frozen diffusion model generates the audio from the noised prior.">
+        <figcaption>SoundWeaver design overview and request execution flow (Fig. 3). For a prompt, the Acoustic Composition Graph composes segments of cached audios into the prior <span class="m">\tilde x_0</span>, the Skip Gater selects the warm-start timestep <span class="m">t^*</span>, and the frozen diffusion model denoises the noised prior from <span class="m">t^*</span>. The labels &sect;3.2 and &sect;3.3 are the paper&rsquo;s section numbers (Sections 02 and 03 here).</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ 02 ============ -->
+    <section id="acg" class="lb-section">
+      <p class="lb-eyebrow">02 &middot; Composition graph</p>
+      <h2>Acoustic Composition Graph</h2>
+      <div class="lb-prose">
+        <p>SoundWeaver constructs the prior <span class="m">\tilde x_0</span> from segments of several cached audios. Two requirements follow: the segments must be relevant to the prompt over the requested duration, and segments that originate from different audios must be joined without arbitrary acoustic discontinuities. The Acoustic Composition Graph (ACG) captures both. Its nodes are cached audio segments, its edges are the transitions admitted at a chosen level of acoustic similarity, and constructing the prior becomes a path search whose path length is set by the requested duration.</p>
+        <p><strong>Graph construction.</strong> SoundWeaver encodes each cached audio with EnCodec, a neural audio codec, which represents audio as a sequence of frames; each frame has a continuous latent and a sequence of discrete tokens. The audio is divided into segments of <span class="m">L = 150</span> consecutive frames (2&nbsp;s at EnCodec&rsquo;s 75 frames per second), which are the nodes. To decide which segments can be connected, SoundWeaver needs a representation of acoustic similarity at segment boundaries. Waveform comparison is poorly suited, since perceptually similar sounds differ in sample-level phase, noise and amplitude, and semantic embeddings capture whether two sounds convey similar content but not whether they occupy similar local acoustic states. SoundWeaver instead uses the codec tokens of the frame <span class="m">f</span> at the start of each segment. EnCodec uses residual vector quantization (RVQ) with <span class="m">K</span> codebooks: the first codebook quantizes the frame&rsquo;s latent representation, and each subsequent codebook quantizes the residual left by the preceding ones. A frame is thus a token sequence <span class="m">(c_1,\ldots,c_K)</span> that progressively refines its acoustic representation, and the prefix <span class="m">\mathrm{pre}_d(f) = (c_1,\ldots,c_d)</span> gives a hierarchy of acoustic similarity from coarse to fine.</p>
+        <p>From a segment <span class="m">u</span>, a path can continue to the segment that follows <span class="m">u</span> in its source audio, denoted <span class="m">u^{+}</span>. It can also switch to a segment <span class="m">v</span> whose first frame has the same <span class="m">d</span>-token prefix as the first frame of <span class="m">u^{+}</span>. Writing <span class="m">f_s</span> for the first frame of segment <span class="m">s</span>, the ACG admits the edge</p>
+      </div>
+      <div class="lb-eq" data-tex="u \to v \iff \mathrm{pre}_d(f_v) = \mathrm{pre}_d(f_{u^{+}})"></div>
+      <div class="lb-prose">
+        <p>so that <span class="m">v</span> begins in an acoustic state similar to that of the natural continuation of <span class="m">u</span>. A smaller <span class="m">d</span> admits more cross-audio transitions with coarser acoustic matching, and a larger <span class="m">d</span> admits fewer transitions with stricter matching. SoundWeaver stores the prefix of each segment&rsquo;s first frame in a prefix tree, so that matches are found without comparing every pair of segments.</p>
+        <p><strong>Relevance- and continuity-aware path search.</strong> The search follows unit selection in concatenative synthesis, which minimizes a target cost and a concatenation cost. For relevance, FLAM, a text&ndash;audio encoder designed for scoring short windows against a text prompt, gives each segment <span class="m">v</span> an aggregate prompt-alignment score <span class="m">\rho(v)</span>. For continuity, SoundWeaver precomputes a penalty for each candidate edge from the codec&rsquo;s continuous latent <span class="m">z_f</span>:</p>
+      </div>
+      <div class="lb-eq" data-tex="\omega(u, v) = -\frac{1}{\tau}\,\big\lVert z_{\mathrm{last}(u)} - z_{\mathrm{last}(\mathrm{pred}(v))}\big\rVert^2"></div>
+      <div class="lb-prose">
+        <p>where <span class="m">\mathrm{pred}(v)</span> is the segment that precedes <span class="m">v</span> in its source audio and <span class="m">\tau</span> is the median distance between adjacent frames. The penalty satisfies <span class="m">\omega\le 0</span> and is zero for the continuation <span class="m">v = u^{+}</span>. The edge rule and the penalty describe the same boundary from its two sides: the rule compares the frames that start <span class="m">v</span> and <span class="m">u^{+}</span> by their discrete prefix, and the penalty compares the frames that end <span class="m">u</span> and <span class="m">\mathrm{pred}(v)</span> by their continuous latents. The penalty does not prohibit a cross-audio transition, but downweights one when the acoustic context preceding <span class="m">v</span> differs from the end of <span class="m">u</span>. For a request of duration <span class="m">T_{\mathrm{req}}</span> (written <span class="m">T</span> in the paper), SoundWeaver searches for a path of <span class="m">n = \lceil r\,T_{\mathrm{req}}/L\rceil</span> segments, where <span class="m">r</span> is the codec frame rate:</p>
+      </div>
+      <div class="lb-eq" data-tex="\max_{v_1\to\cdots\to v_n}\;(1-\alpha)\sum_{m=1}^{n}\rho(v_m)\;+\;\alpha\sum_{m=2}^{n}\omega(v_{m-1}, v_m)"></div>
+      <div class="lb-prose">
+        <p>where <span class="m">\alpha\in[0,1]</span> balances semantic relevance against smoothness (<span class="m">\alpha = 0.25</span>). The objective decomposes into segment-local rewards and first-order transition scores, so dynamic programming finds its global optimum. Let <span class="m">R_m(v)</span> be the maximum score of an <span class="m">m</span>-segment path ending at <span class="m">v</span>, with <span class="m">R_1(v) = (1-\alpha)\rho(v)</span>. Then</p>
+      <div class="lb-eq" data-tex="R_m(v) = (1-\alpha)\,\rho(v) + \max_{u\to v}\big[R_{m-1}(u) + \alpha\,\omega(u,v)\big]"></div>
+        <p>The cost is linear in the path length and in the number of admissible edges; the dynamic program itself takes about 2&nbsp;ms per request (Section 04 reports the time of the whole ACG search). Audio embeddings and transition penalties are computed offline, so online scoring needs one text embedding of the prompt and one matrix&ndash;vector product over the candidate segments.</p>
+        <p><strong>Global reranking and prior assembly.</strong> The additive objective does not measure the semantic correspondence of the assembled clip as a whole. SoundWeaver therefore retains the top <span class="m">M</span> paths, assembles each candidate from its source waveform segments, and reranks the candidates by whole-clip CLAP similarity to the prompt. The top-ranked candidate is the prior <span class="m">\tilde x_0</span>. Codec tokens are used for indexing and search only: the prior is assembled from the original cached waveforms, which avoids codec reconstruction loss.</p>
+        <p>The demo below runs the edge rule and the dynamic program on a synthetic cache. Vary <span class="m">\alpha</span>, <span class="m">d</span> and the path length <span class="m">n</span>, or hover over a segment to see the transitions it admits and their penalties. The digit in each segment is the first token of its first frame, and the dashed outline marks the best run of <span class="m">n</span> consecutive segments of a single audio.</p>
+      </div>
+
+      <div class="lb-card sw-acg" id="acg-demo">
+        <div class="lb-filters">
+          <div class="sw-ctl"><span class="sw-ctl-label">Prefix depth <span class="m">d</span></span>
+            <div class="lb-seg" id="acg-d" role="radiogroup" aria-label="Prefix depth d">
+              <button type="button" data-d="0" aria-pressed="false">0</button>
+              <button type="button" data-d="1" aria-pressed="true">1</button>
+              <button type="button" data-d="2" aria-pressed="false">2</button>
+              <button type="button" data-d="3" aria-pressed="false">3</button>
+              <button type="button" data-d="4" aria-pressed="false">4</button>
+            </div>
+          </div>
+          <div class="lb-btns">
+            <button type="button" class="lb-ghost" id="acg-prompt">New prompt</button>
+            <button type="button" class="lb-ghost" id="acg-cache">New cache</button>
+          </div>
+        </div>
+        <div class="lb-sliders sw-sliders-2">
+          <div class="lb-control"><label for="acg-alpha">Smoothness weight <span class="m">\alpha</span></label><input type="range" id="acg-alpha" min="0" max="1" step="0.05" value="0.25"><output class="lb-mono" id="acg-alpha-out"></output></div>
+          <div class="lb-control"><label for="acg-n">Path length <span class="m">n</span></label><input type="range" id="acg-n" min="2" max="8" step="1" value="5"><output class="lb-mono" id="acg-n-out"></output></div>
+        </div>
+        <div class="lb-legend lb-play-legend"><span class="sw-leg"><i style="--c:var(--frame-3)"></i><i style="--c:var(--frame);margin-left:-3px"></i><span>prompt alignment <span class="m">\rho(v)</span>, low to high</span></span><span class="sw-leg"><i class="lb-tick"></i><span>continuation <span class="m">u\to u^{+}</span></span></span><span class="sw-leg"><i class="lb-tick" style="background:var(--text)"></i><span>cross-audio transition and its penalty <span class="m">\omega</span></span></span><span class="sw-leg"><i class="lb-outline" style="border-style:dashed"></i><span>best run of a single audio</span></span></div>
+        <div id="acg-chart" class="lb-chart"></div>
+        <div class="sw-prior-wrap">
+          <div class="sw-prior-label">Composed prior <span class="m">\tilde x_0</span></div>
+          <div id="acg-prior" class="sw-prior"></div>
+        </div>
+        <div class="lb-play-foot">
+          <dl class="lb-kv" id="acg-stats"></dl>
+          <div class="lb-compare">
+            <div class="lb-compare-title">Mean prompt alignment <span class="lb-dim">(synthetic example; not audio quality)</span></div>
+            <div id="acg-compare"></div>
+          </div>
+        </div>
+      </div>
+      <p class="lb-caption">A synthetic cache of 6 audios with 7 segments each. The path objective rises as <span class="m">d</span> decreases because more edges are admitted, whereas generation quality in the paper is best at <span class="m">d = 1</span> (Section 04). Prompt-alignment scores, codec tokens (4 codebooks of 4 entries) and latents are synthetic; the edge rule, the penalty <span class="m">\omega</span> and the dynamic program are those of Eqs. 2&ndash;5 of the paper. &ldquo;New prompt&rdquo; redraws the scores and &ldquo;New cache&rdquo; redraws the audios as well. In the demo, a segment without a successor has no outgoing edge, a transition other than the continuation leads to another audio, and the first segment of an audio is not the target of such a transition, because <span class="m">\omega</span> is defined through <span class="m">\mathrm{pred}(v)</span>. The demo shows the highest-scoring path; whole-clip reranking of the top <span class="m">M</span> paths is not simulated.</p>
+    </section>
+
+    <!-- ============ 04 ============ -->
+    <section id="gater" class="lb-section">
+      <p class="lb-eyebrow">03 &middot; Skip Gater</p>
+      <h2>Adaptive warm-start gating</h2>
+      <div class="lb-prose">
+        <p>Even for a relevant composed prior, the appropriate amount of reuse varies across requests. Starting from a less-noised prior preserves more acoustic structure and skips more denoising steps, but leaves the model less opportunity to revise content that deviates from the prompt. The appropriate skip depth depends on the prompt, the composed prior and the model, and a fixed similarity threshold cannot capture this variation. A supervised predictor is impractical as well, since generation quality lacks reliable labels and request distributions evolve over time.</p>
+        <p><strong>Contextual skip selection.</strong> The Skip Gater formulates warm-start selection as a contextual multi-armed bandit: for each request it observes a context, chooses one of a fixed set of actions (the arms), and observes the reward of the chosen arm only. Each arm <span class="m">k\in\mathcal A</span> is a candidate skip depth, and the arms are spaced uniformly in log-SNR. The reason is that the error introduced by a warm start scales with the signal-to-noise ratio <span class="m">\mathrm{SNR}_t</span> of the noised prior at the warm-start timestep, and not with the raw timestep: the paper bounds the KL divergence of the warm-started output from the target by <span class="m">\mathrm{SNR}_{t}\,\Delta(\tilde x_0)/2</span>, where the mismatch <span class="m">\Delta(\tilde x_0)</span> is the expected squared distance between the prior and the target. Log-SNR spacing therefore gives approximately uniform multiplicative resolution over the mismatch: adjacent arms differ by a constant factor in the mismatch that they tolerate. The mismatch depends on the unknown target distribution and cannot be observed, which is why the level is learned.</p>
+        <p>The context <span class="m">x</span> (a feature vector of the request, not a latent) contains embeddings of the prompt and of the composed prior together with the denoising budget, i.e. the number of sampling steps, and the serving state, such as the current load. Given <span class="m">x</span>, the gater selects an arm. The reward is</p>
+      </div>
+      <div class="lb-eq" data-tex="r(x, k) = \Delta E(x, k) + \beta\,\widetilde Q(x, k)"></div>
+      <div class="lb-prose">
+        <p>where <span class="m">\Delta E(x,k)\in[0,1]</span> measures the serving benefit of skipping, such as the reduction in latency-SLO violation, <span class="m">\widetilde Q(x,k)</span> measures generation quality, and <span class="m">\beta</span> sets the quality&ndash;efficiency trade-off. Because the serving benefit depends on the current load, the same prior can receive a conservative skip under light load and a more aggressive one when latency reduction is valuable.</p>
+        <p>Adjacent skip depths are strongly related, so the gater does not learn an independent model per arm. It parameterizes the expected reward with a Bayesian linear model over the tensor product of a context representation <span class="m">\phi(x)</span> and a continuous arm basis <span class="m">\psi(k)</span> defined over log-SNR:</p>
+      </div>
+      <div class="lb-eq" data-tex="\widehat R_w(x, k) = \big\langle \phi(x)\otimes\psi(k),\, w\big\rangle,\qquad w\sim\mathcal N(m, \Sigma)"></div>
+      <div class="lb-prose">
+        <p>so that an observation at one skip depth informs the nearby ones. The gater uses Thompson sampling from the Gaussian posterior during exploration and the posterior mean for user-facing inference.</p>
+        <p><strong>Learning from noisy and heterogeneous feedback.</strong> Absolute quality scores are difficult to calibrate across prompts, and automatic metrics such as CLAP are imperfect proxies for perceptual quality. The gater converts the observed quality of each action into a within-prompt percentile rank <span class="m">\widetilde Q(x,k)\in[0,1]</span>. Skip sensitivity also varies across prompts: over 1K AudioCaps prompts, the variance of CLAP across skip depths spans nearly two orders of magnitude. Simple prompts (&ldquo;Water runs continuously&rdquo;) retain quality over wide skip ranges, whereas semantically rich prompts (&ldquo;Dog barking while a cat is meowing&hellip;&rdquo;) degrade rapidly. Updates are therefore weighted by <span class="m">w_p = \sigma_p^2/(\bar\sigma^2+\epsilon)</span>, where <span class="m">\sigma_p^2</span> is the quality variance across the observed skip actions of prompt <span class="m">p</span> and <span class="m">\bar\sigma^2</span> is its mean over prompts (<span class="m">\epsilon</span> is a small constant). The posterior is initialized from offline action sweeps and updated asynchronously: when a generation receives negative user feedback, the prompt is regenerated at every arm off the serving path, which yields the within-prompt quality profile without adding latency to generation.</p>
+      </div>
+      <div class="sw-figrow">
+        <figure class="lb-figure sw-plot">
+          <img src="media/fig-skip-cdf.svg" alt="CDF across requests of the skip fraction selected by the Skip Gater, for AudioLDM 2 and Stable Audio Open.">
+          <figcaption>Fig. 4 of the paper. The selected skip fraction varies widely across requests, so the gater does not collapse to a fixed policy. Skip fractions are higher on Stable Audio Open because its sampler allocates more steps to high-noise regions, so a warm start at the same SNR removes a larger fraction of the trajectory.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ 05 ============ -->
+    <section id="results" class="lb-section">
+      <p class="lb-eyebrow">04 &middot; Evaluation</p>
+      <h2>Faster generation at preserved or improved quality</h2>
+      <div class="lb-prose">
+        <p>We evaluate two T2A diffusion backbones that differ in architecture and sampler: AudioLDM&nbsp;2 (1.1B parameters, a U-Net, with DDIM) and Stable Audio Open (1.3B, a diffusion transformer, with DPM-Solver++), both at 50 sampling steps on an NVIDIA A100 GPU. Prompts are captions of the AudioCaps test set. The cache holds either real audio from Clotho&nbsp;v2 (SoundWeaver<sup>R</sup>) or audio generated by the evaluated model from the corresponding Clotho captions (SoundWeaver<sup>S</sup>). Baselines are vanilla inference from Gaussian noise, the feature-caching methods DeepCache (for U-Nets), SmoothCache (for diffusion transformers) and TeaCache, and MoDM, which warm-starts from a single retrieved reference.</p>
+        <p>Quality is measured by Fr&eacute;chet distance to reference audio (FD), KL divergence between acoustic-event posteriors (KL), text&ndash;audio alignment (CLAP), and the CLAP Conditional Diversity Score (CCDS), the similarity of outputs generated from two seeds. Subjective quality is a win rate against Vanilla in randomized pairwise comparisons: a preference score (PS) from an LLM judge over 100 audio pairs, and overall quality (OVL) and relevance (REL) from 22 human participants.</p>
+        <p>SoundWeaver achieves 1.48&ndash;3.74&times; lower latency than each model&rsquo;s own sampler, with lower FD and equal or higher CLAP than Vanilla on both backbones. The real-audio cache yields the largest quality gains, and comparable CCDS indicates that output diversity is preserved.</p>
+      </div>
+
+      <div class="lb-filters lb-filters-results">
+        <div class="lb-seg" id="res-backbone" role="radiogroup" aria-label="Backbone">
+          <button type="button" data-v="aldm" aria-pressed="false">AudioLDM 2</button>
+          <button type="button" data-v="sao" aria-pressed="true">Stable Audio Open</button>
+        </div>
+        <div class="lb-seg" id="res-metric" role="radiogroup" aria-label="Quality metric">
+          <button type="button" data-v="fd" aria-pressed="true">FD &darr;</button>
+          <button type="button" data-v="kl" aria-pressed="false">KL &darr;</button>
+          <button type="button" data-v="clap" aria-pressed="false">CLAP &uarr;</button>
+          <button type="button" data-v="ccds" aria-pressed="false">CCDS &darr;</button>
+          <button type="button" data-v="ps" aria-pressed="false">PS &uarr;</button>
+        </div>
+      </div>
+      <div class="lb-card">
+        <div class="lb-card-title"><span id="res-title">Quality and latency</span><span class="lb-dim lb-mono" id="res-sub">Table 1</span></div>
+        <div id="res-chart" class="lb-chart"></div>
+        <p class="lb-note" id="res-note"></p>
+      </div>
+
+      <div class="lb-two">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Quality&ndash;latency frontier across sampling budgets</span><span class="lb-dim lb-mono">Fig. 5</span></div>
+          <img class="sw-fig" src="media/fig-pareto.svg" alt="CLAP against latency for Vanilla, MoDM and SoundWeaver at 10 to 50 NFEs, on AudioLDM 2 and Stable Audio Open.">
+          <p class="lb-note">From 10 to 50 sampling steps, SoundWeaver remains effective at low budgets, where few steps are available to skip. The quality benefit is most pronounced there, and the latency savings grow with the budget.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Ablations</span><span class="lb-dim lb-mono">Table 1, real-audio cache</span></div>
+          <div id="abl-chart" class="lb-chart"></div>
+          <p class="lb-note">Without the ACG, the prior is the whole clip retrieved by CLAP similarity; FD rises from 20.53 to 22.63 on AudioLDM&nbsp;2 and from 27.48 to 29.30 on Stable Audio Open. Without the Skip Gater, a fixed similarity threshold selects the skip depth; at comparable latency, the adaptive gater gives better LLM-judged preference and diversity on both backbones.</p>
+        </div>
+      </div>
+
+      <div class="lb-two">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Online serving, AudioLDM 2</span><span class="lb-dim lb-mono">Fig. 6a</span></div>
+          <img class="sw-fig" src="media/fig-online-audioldm2.svg" alt="Request latency over a one-hour deployment on AudioLDM 2 for Vanilla, MoDM and SoundWeaver.">
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Online serving, Stable Audio Open</span><span class="lb-dim lb-mono">Fig. 6b</span></div>
+          <img class="sw-fig" src="media/fig-online-sao.svg" alt="Request latency over a one-hour deployment on Stable Audio Open for Vanilla, MoDM and SoundWeaver.">
+        </div>
+      </div>
+      <p class="lb-caption">One-hour deployments driven by request arrival traces from DiffusionDB, with audio prompts and durations from WavCaps and arrival rates scaled to the hardware. Warm-starting reduces the NFEs per request and yields 1.06&ndash;11.82&times; end-to-end speedups; these are measured in the deployment, whereas the 1.48&ndash;3.74&times; above is the generation latency of single requests in Table 1.</p>
+
+      <div class="lb-two">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Cache size</span><span class="lb-dim lb-mono">Table 2, WavCaps</span></div>
+          <div id="cache-table" class="lb-table-wrap"></div>
+          <p class="lb-note">A larger cache improves both CLAP and latency, and substantial benefits already appear at modest cache sizes.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Overhead</span><span class="lb-dim lb-mono">per request</span></div>
+          <div id="over-chart" class="lb-chart"></div>
+          <p class="lb-note">ACG search takes a median of 68&ndash;79&nbsp;ms and the Skip Gater 27&ndash;29&nbsp;ms. Together they amount to less than 3% of vanilla generation time on AudioLDM&nbsp;2 and less than 1% on Stable Audio Open, while warm-starting reduces latency by 32&ndash;73%.</p>
+        </div>
+      </div>
+
+      <div class="sw-three">
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Candidate paths <span class="m">M</span></span><span class="lb-dim lb-mono">Fig. 7a</span></div>
+          <img class="sw-fig" src="media/fig-sens-m.svg" alt="CLAP and latency on AudioLDM 2 for M of 1, 8, 16, 24 and 32.">
+          <p class="lb-note">Retaining more paths for reranking improves CLAP. Latency also falls, because better priors allow the gater to select more aggressive warm starts.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Prefix depth <span class="m">d</span></span><span class="lb-dim lb-mono">Fig. 7b</span></div>
+          <img class="sw-fig" src="media/fig-sens-d.svg" alt="CLAP and latency on AudioLDM 2 for prefix depths 0 to 4.">
+          <p class="lb-note"><span class="m">d = 1</span> gives the best quality. Deeper prefixes yield a sparser graph that limits compositional reuse, and <span class="m">d = 0</span> admits edges without an acoustic filter.</p>
+        </div>
+        <div class="lb-card">
+          <div class="lb-card-title"><span>Generation length</span><span class="lb-dim lb-mono">Fig. 8</span></div>
+          <img class="sw-fig" src="media/fig-length.svg" alt="CLAP and latency on AudioLDM 2 for Vanilla and SoundWeaver at generation lengths of 5, 10, 30 and 45 seconds.">
+          <p class="lb-note">On AudioLDM&nbsp;2, the latency savings increase with the target duration from 5 to 45&nbsp;s.</p>
+        </div>
+      </div>
+
+      <details class="lb-details">
+        <summary>Full results table (Table 1)</summary>
+        <div class="lb-table-wrap" id="res-table"></div>
+      </details>
+
+      <div class="lb-prose" style="margin-top:28px">
+        <p><strong>Reuse and licensing.</strong> SoundWeaver warm-starts generation from previously observed audio, so traces of cached audios may persist in outputs. The ACG composes fine acoustic units, the Skip Gater is tuned to avoid excessive skips, and output diversity is reported throughout. The real-audio cache uses only Creative Commons&ndash;licensed audio from Clotho&nbsp;v2, and SoundWeaver remains effective with a fully synthetic cache generated by the model itself.</p>
+      </div>
+    </section>
+
+    <!-- ============ BibTeX ============ -->
+    <section id="bibtex" class="lb-section">
+      <p class="lb-eyebrow">Cite</p>
+      <h2>BibTeX</h2>
+      <div class="lb-bib">
+        <button type="button" class="lb-ghost lb-copy" id="bib-copy">Copy</button>
+        <pre id="bib-text">@article{barik2026soundweaver,
   title={SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving},
   author={Ayush Barik and Sofia Stoica and Nikhil Sarda and Arnav Kethana and Abhinav Khanduja and Muchen Xu and Fan Lai},
   journal={arXiv preprint arXiv:2603.07865},
   year={2026}
 }</pre>
-    </article>
+      </div>
+    </section>
   </main>
 
   <footer>
     <a href="../../index.html#paper4">&larr; All research by Ayush Barik</a>
   </footer>
 
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+  <script defer src="../lembas/lembas.js?v=4"></script>
+  <script defer src="sw-core.js?v=1"></script>
+  <script defer src="soundweaver.js?v=3"></script>
 </body>
 </html>

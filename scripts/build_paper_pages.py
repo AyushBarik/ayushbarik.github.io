@@ -15,9 +15,9 @@ CSS_VERSION = "35"
 
 PAPERS = [
     {
-        "slug": "video-rag",
+        "slug": "lembas",
         "anchor": "paper6",
-        "custom_page": True,  # research/video-rag/ is the hand-built Lembas project page
+        "custom_page": True,  # research/lembas/ is the hand-built Lembas project page
         "title": "Efficient Video Retrieval Augmented Generation via Token Allocation",
         "status": "Preprint, under review",
         "venue_meta": None,
@@ -54,6 +54,7 @@ PAPERS = [
     },
     {
         "slug": "soundweaver",
+        "custom_page": True,  # research/soundweaver/ is the hand-built SoundWeaver project page
         "anchor": "paper4",
         "title": "SoundWeaver: Compositional Warm-Starting for Text-to-Audio Diffusion Serving",
         "status": "Preprint, under review",
