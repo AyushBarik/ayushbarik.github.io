@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-04",
+ "updated": "2026-12-05",
  "sources": [
   "gs",
   "s2",
   "oa"
  ],
  "totals": {
-  "citations": 60,
+  "citations": 62,
   "h": 3,
   "i10": 1
  },
@@ -24,7 +24,7 @@
    "combined": 1
   },
   "paper3": {
-   "gs": 2,
+   "gs": 3,
    "s2": 3,
    "oa": 3,
    "combined": 5
@@ -36,23 +36,23 @@
    "combined": 7
   },
   "paper1": {
-   "gs": 19,
-   "s2": 36,
-   "oa": 37,
-   "combined": 47
+   "gs": 20,
+   "s2": 37,
+   "oa": 38,
+   "combined": 49
   }
  },
  "gs_profile": {
-  "citations": 25,
-  "h": 2,
+  "citations": 27,
+  "h": 3,
   "i10": 1
  },
  "gs_cited_by": {
   "paper6": 0,
   "paper4": 0,
-  "paper3": 2,
   "paper2": 4,
-  "paper1": 19
+  "paper3": 3,
+  "paper1": 20
  },
  "lists": {
   "s2": {
@@ -123,6 +123,11 @@
      "title": "Large Language Models and their awareness of mechanics and spatial geometry",
      "doi": "10.1016/j.cma.2026.119625",
      "arxiv": null
+    },
+    {
+     "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+     "doi": null,
+     "arxiv": "2612.06015"
     },
     {
      "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
@@ -320,7 +325,7 @@
     },
     {
      "title": "Reflex: Serving Interactive World Models in Real Time",
-     "doi": null
+     "doi": "https://doi.org/10.48550/arxiv.2612.05223"
     }
    ],
    "paper2": [
@@ -375,6 +380,10 @@
      "doi": "https://doi.org/10.48550/arxiv.2610.06668"
     },
     {
+     "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
+     "doi": "https://doi.org/10.48550/arxiv.2610.26861"
+    },
+    {
      "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
      "doi": "https://doi.org/10.48550/arxiv.2611.18856"
     },
@@ -385,10 +394,6 @@
     {
      "title": "PACE-Bench: Benchmarking Physics Adaptation via Code Evolution in Dynamic Environments",
      "doi": "https://doi.org/10.18653/2026.findings-emnlp.1674"
-    },
-    {
-     "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
-     "doi": "https://doi.org/10.48550/arxiv.2610.26861"
     },
     {
      "title": "Large language model assisted human-AI collaborative development of analytical inverse kinematics solvers for robot manipulators",
@@ -492,25 +497,17 @@
     },
     {
      "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
-     "doi": null
+     "doi": "https://doi.org/10.48550/arxiv.2612.04639"
+    },
+    {
+     "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+     "doi": "https://doi.org/10.48550/arxiv.2612.06015"
     }
    ]
   },
   "gs": {
    "paper6": [],
    "paper4": [],
-   "paper3": [
-    {
-     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
-     "arxiv": "2609.20723",
-     "doi": null
-    },
-    {
-     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
-     "arxiv": null,
-     "doi": null
-    }
-   ],
    "paper2": [
     {
      "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
@@ -533,7 +530,29 @@
      "doi": null
     }
    ],
+   "paper3": [
+    {
+     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
+     "arxiv": "2611.40667",
+     "doi": null
+    },
+    {
+     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
+     "arxiv": "2609.20723",
+     "doi": null
+    },
+    {
+     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
+     "arxiv": null,
+     "doi": null
+    }
+   ],
    "paper1": [
+    {
+     "title": "PhysDesignBench: Can AI Agents Perform Real-World Physics Engineering Design?",
+     "arxiv": "2611.40007",
+     "doi": null
+    },
     {
      "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
      "arxiv": "2611.30017",
