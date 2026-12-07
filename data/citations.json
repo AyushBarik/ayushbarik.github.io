@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-07",
  "sources": [
   "gs",
   "s2",
@@ -50,8 +50,8 @@
  "gs_cited_by": {
   "paper6": 0,
   "paper4": 0,
-  "paper2": 4,
   "paper3": 3,
+  "paper2": 4,
   "paper1": 20
  },
  "lists": {
@@ -94,17 +94,17 @@
     },
     {
      "title": "KINESYS: Test-Time Adaptation for Reference-Based Effect Editing in Images",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.33292",
      "arxiv": "2610.33292"
     },
     {
      "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.04538",
      "arxiv": "2610.04538"
     },
     {
      "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.02201",
      "arxiv": "2610.02201"
     },
     {
@@ -161,12 +161,12 @@
     },
     {
      "title": "PLE: Physical-Engineering's Last Exam",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.30537",
      "arxiv": "2610.30537"
     },
     {
      "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.26861",
      "arxiv": "2610.26861"
     },
     {
@@ -176,27 +176,27 @@
     },
     {
      "title": "FDE-Bench: Evaluating End-to-End Delivery from Underspecified Real-World Business Requests",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.14539",
      "arxiv": "2610.14539"
     },
     {
      "title": "Vibe Building",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.08156",
      "arxiv": "2610.08156"
     },
     {
      "title": "Language models can notice an impossible engineering problem yet still report it as solved",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.06668",
      "arxiv": "2610.06668"
     },
     {
      "title": "NeutronGym: Physics-Graded Neutron Instrument Design for LLM Agents",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.03631",
      "arxiv": "2610.03631"
     },
     {
      "title": "SimuVerity: Benchmarking Agents for Engineering-Grade Simulink Model Generation",
-     "doi": null,
+     "doi": "10.48550/arXiv.2610.02304",
      "arxiv": "2610.02304"
     },
     {
@@ -420,6 +420,10 @@
      "doi": "https://doi.org/10.48550/arxiv.2610.30537"
     },
     {
+     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
+    },
+    {
      "title": "FlowPilot: A Multi-Agent AI System for Continuous Flow Chemistry Process Design",
      "doi": "https://doi.org/10.26434/chemrxiv.15003445/v1"
     },
@@ -434,10 +438,6 @@
     {
      "title": "Alleviating Overconfidence in Long-Tailed Time Series Classification with Hierarchical Reverse Distillation",
      "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729952"
-    },
-    {
-     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
-     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
     },
     {
      "title": "AnalogSAGE: Self-evolving Analog Design Multi-Agents with Stratified Memory and Grounded Experience",
@@ -508,6 +508,23 @@
   "gs": {
    "paper6": [],
    "paper4": [],
+   "paper3": [
+    {
+     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
+     "arxiv": "2611.40667",
+     "doi": null
+    },
+    {
+     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
+     "arxiv": "2609.20723",
+     "doi": null
+    },
+    {
+     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
+     "arxiv": null,
+     "doi": null
+    }
+   ],
    "paper2": [
     {
      "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
@@ -527,23 +544,6 @@
     {
      "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
      "arxiv": "2610.04538",
-     "doi": null
-    }
-   ],
-   "paper3": [
-    {
-     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
-     "arxiv": "2611.40667",
-     "doi": null
-    },
-    {
-     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
-     "arxiv": "2609.20723",
-     "doi": null
-    },
-    {
-     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
-     "arxiv": null,
      "doi": null
     }
    ],
