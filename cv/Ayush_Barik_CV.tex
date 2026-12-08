@@ -77,17 +77,17 @@
 \begin{rblock}
   \item \textbf{Training-Free Diffusion Acceleration and Alignment}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-    \item Developed SoundWeaver, which warm-starts text-to-audio diffusion from existing audio, achieving a \mbox{1.48--3.74$\times$} speedup while maintaining quality~[1].
-    \item Co-developed FlashDiff, which splits each image into regions and gives semantically simpler regions fewer NFEs, improving throughput by \mbox{1.2--2.2$\times$}. Provided its theoretical error analysis and extended it to higher-order solvers and audio generation~[4].
-    \item Contributed to RewardFlow, which edits images by guiding pretrained diffusion models with multiple rewards, improving PIE-Bench accuracy by 8.6\% with \mbox{60--80\%} fewer sampling steps~[5].
+    \item Led SoundWeaver, which warm-starts text-to-audio diffusion from a prior composed of segments of various relevant cached audio clips, speeding up generation by \mbox{1.48--3.74$\times$} while maintaining quality~[1].
+    \item Co-developed FlashDiff, which splits latents into patches and reuses cached model outputs for semantically simple patches, improving throughput by \mbox{1.2--2.2$\times$} without degrading quality. Helped design the output reuse algorithm, extended it to higher-order solvers and audio generation, and provided theoretical error analysis~[4].
+    \item Contributed to RewardFlow, which edits images at inference time by guiding a diffusion model with multiple rewards, improving PIE-Bench editing accuracy by 8.6\% over prior training-free editors~[5].
   \end{itemize}
   \item \textbf{Long-Video Understanding}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-    \item Developed a video RAG method that allocates tokens across frames and transcripts via convex optimization, improving accuracy by up to 7.2 percentage points at comparable compute~[2].
+    \item Led Lembas, which treats video RAG as a resource allocation problem. A carefully formulated convex optimization problem governs the allocation of tokens across frames and subtitles, improving accuracy by \mbox{0.1--7.2\%} across single- and multi-turn Q\&A benchmarks at comparable or lower compute~[2].
   \end{itemize}
   \item \textbf{3D Room Acoustics}
   \begin{itemize}[leftmargin=1.2em,itemsep=0pt,topsep=1pt]
-    \item Co-developed a flow-matching model that generates room impulse responses (RIRs) to simulate speech acoustics in 3D environments, and paired it with a custom neural wave solver to correct the RIR energy envelope, reducing error by \mbox{9.3--20.9\%} over prior work~[3].
+    \item Co-developed a flow-matching model that generates room impulse responses (RIRs) to simulate speech acoustics in 3D environments, and paired it with a neural decay estimator that refines the RIR's late reverberation, reducing error by \mbox{9.3--20.9\%} over prior work~[3].
   \end{itemize}
 \end{rblock}
 \endgroup
@@ -95,7 +95,7 @@
 \rsection{Projects}
 \begin{rblock}
   \item \textbf{Persistent Downloads Button (JavaScript, 1000+ installs)}\\
-  Built a toolbar popup of recent downloads for browsers like Brave that hide the recent downloads button. Files can be opened or dragged into upload areas; a Manifest V3 service worker streams a $\sim$10 MB file in $\sim$50 ms.
+  Built an extension that shows recent downloads in browsers like Brave that hide the downloads button. Files can be opened or dragged into upload areas; a background service worker streams a $\sim$10 MB file in $\sim$50 ms.
   \item \textbf{GPT-2 Inference Engine (CUDA)}\\
   Built GPT-2 inference from scratch (attention, FFN, LayerNorm) and profiled it on A40 GPUs. Optimized it with FlashAttention-2, KV caching, CUTLASS kernel fusion, double buffering, and shared-memory swizzling.
 \end{rblock}
@@ -107,11 +107,6 @@
   \entry{ECE 364: Programming Methods for Machine Learning}{Fall 2025, Fall 2026}{Undergrad TA, University of Illinois Urbana-Champaign}{Illinois, USA}
   \entry{USA Computing Olympiad Tutor}{Fall 2024}{Private Online Tutor}{Online}
   \entry{English Tutor}{Spring 2022, Fall 2022}{DMNAPK Rehabilitation Center for Young Girls}{Dhaka, Bangladesh}
-\end{rblock}
-
-\rsection{Service}
-\begin{rblock}
-  \item \textbf{Reviewer:} ICLR (2027), MLSys (2027)
 \end{rblock}
 
 \rsection{Awards}
