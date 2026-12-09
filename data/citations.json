@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-09",
  "sources": [
   "gs",
   "s2",
@@ -376,10 +376,6 @@
      "doi": "https://doi.org/10.48550/arxiv.2605.28978"
     },
     {
-     "title": "Language models can notice an impossible engineering problem yet still report it as solved",
-     "doi": "https://doi.org/10.48550/arxiv.2610.06668"
-    },
-    {
      "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
      "doi": "https://doi.org/10.48550/arxiv.2610.26861"
     },
@@ -388,12 +384,24 @@
      "doi": "https://doi.org/10.48550/arxiv.2611.18856"
     },
     {
+     "title": "Language models can notice an impossible engineering problem yet still report it as solved",
+     "doi": "https://doi.org/10.48550/arxiv.2610.06668"
+    },
+    {
      "title": "Grounding LLMs in Scientific Discovery via Embodied Actions",
      "doi": "https://doi.org/10.48550/arxiv.2602.20639"
     },
     {
+     "title": "FORGE: Fine-grained multimodal evaluation for manufacturing quality assurance",
+     "doi": "https://doi.org/10.18653/2026.findings-emnlp.888"
+    },
+    {
      "title": "PACE-Bench: Benchmarking Physics Adaptation via Code Evolution in Dynamic Environments",
      "doi": "https://doi.org/10.18653/2026.findings-emnlp.1674"
+    },
+    {
+     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
+     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
     },
     {
      "title": "Large language model assisted human-AI collaborative development of analytical inverse kinematics solvers for robot manipulators",
@@ -402,10 +410,6 @@
     {
      "title": "Engineering Reasoning and Instruction (ERI) benchmark: a large taxonomy-driven dataset for foundation models and agents",
      "doi": "https://doi.org/10.1016/j.cie.2026.112333"
-    },
-    {
-     "title": "FORGE: Fine-grained multimodal evaluation for manufacturing quality assurance",
-     "doi": "https://doi.org/10.18653/2026.findings-emnlp.888"
     },
     {
      "title": "TSNBench: Benchmarking LLM Proficiency in Time-Sensitive Networking",
@@ -418,10 +422,6 @@
     {
      "title": "PLE: Physical-Engineering's Last Exam",
      "doi": "https://doi.org/10.48550/arxiv.2610.30537"
-    },
-    {
-     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
-     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
     },
     {
      "title": "FlowPilot: A Multi-Agent AI System for Continuous Flow Chemistry Process Design",
@@ -438,6 +438,10 @@
     {
      "title": "Alleviating Overconfidence in Long-Tailed Time Series Classification with Hierarchical Reverse Distillation",
      "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729952"
+    },
+    {
+     "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+     "doi": "https://doi.org/10.48550/arxiv.2612.06015"
     },
     {
      "title": "AnalogSAGE: Self-evolving Analog Design Multi-Agents with Stratified Memory and Grounded Experience",
@@ -498,10 +502,6 @@
     {
      "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
      "doi": "https://doi.org/10.48550/arxiv.2612.04639"
-    },
-    {
-     "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
-     "doi": "https://doi.org/10.48550/arxiv.2612.06015"
     }
    ]
   },
