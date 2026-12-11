@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09",
+ "updated": "2026-12-11",
  "sources": [
   "gs",
   "s2",
@@ -368,6 +368,10 @@
      "doi": "https://doi.org/10.48550/arxiv.2607.14896"
     },
     {
+     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+     "doi": "https://doi.org/10.48550/arxiv.2611.18856"
+    },
+    {
      "title": "OC-Distill: Ontology-aware Contrastive Learning with Cross-Modal Distillation for ICU Risk Prediction",
      "doi": "https://doi.org/10.48550/arxiv.2604.16878"
     },
@@ -378,10 +382,6 @@
     {
      "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
      "doi": "https://doi.org/10.48550/arxiv.2610.26861"
-    },
-    {
-     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
-     "doi": "https://doi.org/10.48550/arxiv.2611.18856"
     },
     {
      "title": "Language models can notice an impossible engineering problem yet still report it as solved",
@@ -398,6 +398,10 @@
     {
      "title": "PACE-Bench: Benchmarking Physics Adaptation via Code Evolution in Dynamic Environments",
      "doi": "https://doi.org/10.18653/2026.findings-emnlp.1674"
+    },
+    {
+     "title": "PLE: Physical-Engineering's Last Exam",
+     "doi": "https://doi.org/10.48550/arxiv.2610.30537"
     },
     {
      "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
@@ -420,10 +424,6 @@
      "doi": "https://doi.org/10.1016/j.cma.2026.119625"
     },
     {
-     "title": "PLE: Physical-Engineering's Last Exam",
-     "doi": "https://doi.org/10.48550/arxiv.2610.30537"
-    },
-    {
      "title": "FlowPilot: A Multi-Agent AI System for Continuous Flow Chemistry Process Design",
      "doi": "https://doi.org/10.26434/chemrxiv.15003445/v1"
     },
@@ -438,6 +438,10 @@
     {
      "title": "Alleviating Overconfidence in Long-Tailed Time Series Classification with Hierarchical Reverse Distillation",
      "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729952"
+    },
+    {
+     "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
+     "doi": "https://doi.org/10.48550/arxiv.2611.30017"
     },
     {
      "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
@@ -494,10 +498,6 @@
     {
      "title": "Mechanistic Critics for Sample-Efficient NPU Design-Space Exploration",
      "doi": "https://doi.org/10.48550/arxiv.2611.24733"
-    },
-    {
-     "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
-     "doi": "https://doi.org/10.48550/arxiv.2611.30017"
     },
     {
      "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
