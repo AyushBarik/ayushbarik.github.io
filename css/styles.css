@@ -414,12 +414,13 @@ footer {
     font-variant-numeric: tabular-nums;
 }
 
-/* The line under the card that explains the star: "*Citations = |GS ∪ S2|". The formula
-   takes the rest of the line and spreads its parts evenly, so the line spans the card's width.
-   The Google Scholar and Semantic Scholar logos link to those profiles. */
+/* The line under the card that explains the star: "*Citations = |GS ∪ S2|", centered under
+   the card as one group, with the ∪ set about as tall as the logos. The Google Scholar and
+   Semantic Scholar logos link to those profiles. */
 .research-stats-foot {
     display: flex;
     align-items: center;
+    justify-content: center;
     margin-top: 8px;
     padding: 0 4px;
     font-size: 0.9em;
@@ -437,9 +438,8 @@ footer {
 
 .union {
     display: flex;
-    flex: 1;
     align-items: center;
-    justify-content: space-between;
+    gap: 8px;
     margin-left: 8px;
 }
 
@@ -451,11 +451,15 @@ footer {
 }
 
 .union-bar {
-    font-size: 1.6em;
+    font-size: 1.3em;
+    color: #aaa;
 }
 
 .union-op {
-    font-size: 1.25em;
+    position: relative;
+    top: -1px;
+    font-size: 1.4em;
+    color: #888;
 }
 
 .union a {
