@@ -1,7 +1,8 @@
 // Fills in the per-paper citation buttons and the sidebar citation stats from
 // data/citations.json. That file is rebuilt daily by scripts/update_citations.py (run from a
 // GitHub Action), which merges the citing-paper lists of Google Scholar (when a SerpApi key is
-// set), Semantic Scholar and OpenAlex and counts a citing paper found by several sources once.
+// set) and Semantic Scholar and counts a citing paper found by both once. OpenAlex numbers
+// appear only on each paper's own OpenAlex button.
 //
 // If the file cannot be loaded, the snapshot numbers written into the HTML stay as they are.
 document.addEventListener('DOMContentLoaded', function() {

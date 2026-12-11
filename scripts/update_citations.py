@@ -1,8 +1,9 @@
 """Builds data/citations.json, the citation numbers shown on the home page.
 
 For every paper on index.html that has citation buttons, this collects the list of papers citing
-it from up to three sources, then merges the lists so a citing paper found by several sources
-counts once:
+it from up to three sources. The combined counts and the totals merge the Google Scholar and
+Semantic Scholar lists so a citing paper found by both counts once; OpenAlex is fetched only for
+its own button on each paper:
 
   - Semantic Scholar (free API, no key)
   - OpenAlex (free API, no key)
@@ -370,6 +371,10 @@ def metrics(counts):
     }
 
 
+# The sources the combined counts and totals are built from. OpenAlex is left out.
+COMBINED = ("gs", "s2")
+
+
 def main():
     papers = read_papers()
     try:
@@ -415,7 +420,7 @@ def main():
         if "gs" in entry and paper["key"] in gs_counts:
             entry["gs"] = gs_counts[paper["key"]]
         entry["combined"] = distinct_count(
-            [lists[s][paper["key"]] for s in sources if paper["key"] in lists[s]]
+            [lists[s][paper["key"]] for s in COMBINED if s in lists and paper["key"] in lists[s]]
         )
         per_paper[paper["key"]] = entry
 

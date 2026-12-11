@@ -1,5 +1,6 @@
 # Rebuilds data/citations.json once a day (and on demand from the Actions tab) and commits it
-# when the numbers change, which redeploys the GitHub Pages site. The same numbers (and the
+# when the numbers change, which redeploys the GitHub Pages site. The numbers are also written into
+# index.html, so the page shows them before its script loads the JSON. The same numbers (and the
 # "as of" month) are then written into the CV, and its PDF is rebuilt when they changed.
 #
 # The website numbers never wait on the CV: if writing the CV or building its PDF fails, the new
@@ -8,8 +9,8 @@
 # every push that touches it, so a CV edit that breaks the build is caught there first.
 #
 # Google Scholar is included when the repository secret SERPAPI_KEY is set
-# (Settings > Secrets and variables > Actions). Without it, only Semantic Scholar and OpenAlex
-# are used. A normal day costs one SerpApi search; see scripts/update_citations.py.
+# (Settings > Secrets and variables > Actions). Without it, the totals use Semantic Scholar
+# alone (OpenAlex is fetched only for its per-paper buttons). A normal day costs one SerpApi search; see scripts/update_citations.py.
 name: Update citations
 
 on:
@@ -39,6 +40,11 @@ jobs:
           SERPAPI_KEY: ${{ secrets.SERPAPI_KEY }}
         run: python3 scripts/update_citations.py
 
+      # The page's HTML shows these numbers before js/scholar-stats.js loads the JSON, so keep
+      # it in step; otherwise an old total flashes on every page load.
+      - name: Write the numbers into index.html
+        run: python3 scripts/update_index.py
+
       - name: Write the numbers into the CV
         id: cv
         continue-on-error: true
@@ -61,7 +67,7 @@ jobs:
         env:
           CV_OK: ${{ steps.cv.outcome == 'success' && steps.pdf.outcome != 'failure' }}
         run: |
-          git add data/citations.json
+          git add data/citations.json index.html
           if [ "$CV_OK" = "true" ]; then
             git add cv/Ayush_Barik_CV.tex assets/Ayush_Barik_CV.pdf
           else

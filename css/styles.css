@@ -370,7 +370,7 @@ footer {
 }
 
 /* Citation stats under the sidebar links, shown as a card. The numbers combine the citing-paper
-   lists of Google Scholar, Semantic Scholar and OpenAlex with duplicates removed (see
+   lists of Google Scholar and Semantic Scholar with duplicates removed (see
    js/scholar-stats.js); the line under the card explains the star as a union of the sources.
    Numbers are right-aligned in tabular figures so they line up. */
 .research-stats {
@@ -470,11 +470,6 @@ footer {
 .union img {
     display: block;
     height: 17px;
-}
-
-/* The OpenAlex mark is solid black, so it is set a little smaller, as on the citation buttons. */
-.union-oa img {
-    height: 14px;
 }
 
 /* Citation counts shown after the arXiv button, one per source. They share its height, and
