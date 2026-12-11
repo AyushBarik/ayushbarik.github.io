@@ -414,7 +414,7 @@ footer {
     font-variant-numeric: tabular-nums;
 }
 
-/* The line under the card that explains the star: "*Citations = |GS ∪ S2 ∪ OA|". The formula
+/* The line under the card that explains the star: "*Citations = |GS ∪ S2|". The formula
    takes the rest of the line and spreads its parts evenly, so the line spans the card's width.
    The Google Scholar and Semantic Scholar logos link to those profiles. */
 .research-stats-foot {
@@ -490,12 +490,6 @@ footer {
 .citation-button img {
     display: block;
     height: 1.05em;
-}
-
-/* The OpenAlex mark is a solid black shape, so it is set a little smaller than the Semantic
-   Scholar icon to carry the same visual weight. */
-.citation-button-oa img {
-    height: 0.9em;
 }
 
 .full-width-section a.citation-button {

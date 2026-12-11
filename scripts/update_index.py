@@ -4,9 +4,8 @@ js/scholar-stats.js also fills these numbers in from data/citations.json when th
 but the HTML is what shows first (and what shows if the fetch fails), so it is kept in step:
 otherwise visitors see an old total flash before the new one replaces it.
 
-Rewrites, for each paper in data/citations.json, the counts on its Google Scholar (data-gs),
-Semantic Scholar (data-s2-paper) and OpenAlex (data-oa-work) buttons inside <li id="paperN">,
-and the sidebar totals (<dd data-stat="citations|h|i10">). The daily GitHub Action runs this
+Rewrites, for each paper in data/citations.json, the counts on its Google Scholar (data-gs)
+and Semantic Scholar (data-s2-paper) buttons inside <li id="paperN">, and the sidebar totals (<dd data-stat="citations|h|i10">). The daily GitHub Action runs this
 after scripts/update_citations.py.
 
 Usage: python3 scripts/update_index.py
@@ -21,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "citations.json")
 INDEX = os.path.join(ROOT, "index.html")
 
-BUTTONS = {"gs": r"data-gs\b", "s2": r'data-s2-paper="', "oa": r'data-oa-work="'}
+BUTTONS = {"gs": r"data-gs\b", "s2": r'data-s2-paper="'}
 
 
 def set_button(body, attr, count):

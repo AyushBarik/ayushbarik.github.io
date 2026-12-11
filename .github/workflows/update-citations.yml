@@ -9,8 +9,8 @@
 # every push that touches it, so a CV edit that breaks the build is caught there first.
 #
 # Google Scholar is included when the repository secret SERPAPI_KEY is set
-# (Settings > Secrets and variables > Actions). Without it, the totals use Semantic Scholar
-# alone (OpenAlex is fetched only for its per-paper buttons). A normal day costs one SerpApi search; see scripts/update_citations.py.
+# (Settings > Secrets and variables > Actions). Without it, only Semantic Scholar is
+# used. A normal day costs one SerpApi search; see scripts/update_citations.py.
 name: Update citations
 
 on:

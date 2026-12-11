@@ -1,19 +1,16 @@
 """Builds data/citations.json, the citation numbers shown on the home page.
 
 For every paper on index.html that has citation buttons, this collects the list of papers citing
-it from up to three sources. The combined counts and the totals merge the Google Scholar and
-Semantic Scholar lists so a citing paper found by both counts once; OpenAlex is fetched only for
-its own button on each paper:
+it from two sources, then merges the lists so a citing paper found by both counts once:
 
   - Semantic Scholar (free API, no key)
-  - OpenAlex (free API, no key)
   - Google Scholar, through SerpApi (needs SERPAPI_KEY; skipped when it is not set)
 
 Citing papers are matched by DOI, arXiv ID or title. Google Scholar shortens some long titles
 with an ellipsis, so a title also matches a longer one that starts with it.
 
 Papers are read from index.html: each <li id="paperN"> with a Semantic Scholar button
-(data-s2-paper) and/or an OpenAlex button (data-oa-work). Google Scholar papers are matched to
+(data-s2-paper). Google Scholar papers are matched to
 them by title from the author profile.
 
 SerpApi searches are limited (the free plan allows 250 a month), so Google Scholar is read
@@ -110,14 +107,12 @@ def read_papers():
     for match in re.finditer(r'<li id="(paper\d+)"(.*?)</li>', page, re.S):
         key, body = match.groups()
         s2 = re.search(r'data-s2-paper="([^"]+)"', body)
-        oa = re.search(r'data-oa-work="([^"]+)"', body)
         title = re.search(r'class="paper-title"[^>]*>(.*?)</a>', body, re.S)
-        if s2 or oa:
+        if s2:
             papers.append({
                 "key": key,
                 "title": html.unescape(re.sub(r"<[^>]+>", "", title.group(1))) if title else "",
-                "s2": s2 and s2.group(1),
-                "oa": oa and oa.group(1),
+                "s2": s2.group(1),
             })
     return papers
 
@@ -140,30 +135,6 @@ def fetch_s2(papers):
                 }
                 for c in by_id[paper["s2"]]
             ]
-    return lists
-
-
-def fetch_oa(papers):
-    """{paper key: [citing work, ...]} from OpenAlex, following result pages with a cursor."""
-    works = {p["oa"]: p["key"] for p in papers if p["oa"]}
-    lists = {key: [] for key in works.values()}
-    cursor = "*"
-    while cursor:
-        data = get_json(
-            "https://api.openalex.org/works?" + urllib.parse.urlencode({
-                "filter": "cites:" + "|".join(works),
-                "select": "display_name,doi,referenced_works",
-                "per-page": 200,
-                "cursor": cursor,
-            })
-        )
-        for work in data["results"]:
-            citing = {"title": work.get("display_name"), "doi": work.get("doi")}
-            for ref in work.get("referenced_works") or []:
-                key = works.get(ref.rsplit("/", 1)[-1])
-                if key:
-                    lists[key].append(citing)
-        cursor = data["meta"].get("next_cursor") if data["results"] else None
     return lists
 
 
@@ -371,9 +342,6 @@ def metrics(counts):
     }
 
 
-# The sources the combined counts and totals are built from. OpenAlex is left out.
-COMBINED = ("gs", "s2")
-
 
 def main():
     papers = read_papers()
@@ -384,7 +352,7 @@ def main():
     old_lists = previous.get("lists", {})
     lists, failed = {}, []
 
-    for name, fetch in (("s2", fetch_s2), ("oa", fetch_oa)):
+    for name, fetch in (("s2", fetch_s2),):
         try:
             lists[name] = fetch(papers)
         except Exception as error:  # Keep the last good data for a source that fails.
@@ -411,7 +379,7 @@ def main():
     elif "gs" in old_lists:
         lists["gs"] = old_lists["gs"]
 
-    sources = [s for s in ("gs", "s2", "oa") if s in lists]
+    sources = [s for s in ("gs", "s2") if s in lists]
     per_paper = {}
     for paper in papers:
         entry = {s: len(lists[s][paper["key"]]) for s in sources if paper["key"] in lists[s]}
@@ -420,7 +388,7 @@ def main():
         if "gs" in entry and paper["key"] in gs_counts:
             entry["gs"] = gs_counts[paper["key"]]
         entry["combined"] = distinct_count(
-            [lists[s][paper["key"]] for s in COMBINED if s in lists and paper["key"] in lists[s]]
+            [lists[s][paper["key"]] for s in sources if paper["key"] in lists[s]]
         )
         per_paper[paper["key"]] = entry
 

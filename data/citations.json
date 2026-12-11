@@ -2,8 +2,7 @@
  "updated": "2026-12-11",
  "sources": [
   "gs",
-  "s2",
-  "oa"
+  "s2"
  ],
  "totals": {
   "citations": 57,
@@ -14,31 +13,26 @@
   "paper6": {
    "gs": 0,
    "s2": 0,
-   "oa": 0,
    "combined": 0
   },
   "paper4": {
    "gs": 0,
    "s2": 1,
-   "oa": 1,
    "combined": 1
   },
   "paper3": {
    "gs": 3,
    "s2": 3,
-   "oa": 3,
    "combined": 5
   },
   "paper2": {
    "gs": 4,
    "s2": 7,
-   "oa": 5,
    "combined": 7
   },
   "paper1": {
    "gs": 20,
    "s2": 37,
-   "oa": 38,
    "combined": 44
   }
  },
@@ -303,205 +297,6 @@
      "title": "EngTrace: A Symbolic Benchmark for Verifiable Process Supervision of Engineering Reasoning",
      "doi": null,
      "arxiv": null
-    }
-   ]
-  },
-  "oa": {
-   "paper6": [],
-   "paper4": [
-    {
-     "title": "Reflex: Fast Robot Policy Serving by Reusing and Correcting Past Actions",
-     "doi": "https://doi.org/10.48550/arxiv.2611.00524"
-    }
-   ],
-   "paper3": [
-    {
-     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
-     "doi": "https://doi.org/10.48550/arxiv.2609.20723"
-    },
-    {
-     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
-     "doi": "https://doi.org/10.20944/preprints202612.0175.v1"
-    },
-    {
-     "title": "Reflex: Serving Interactive World Models in Real Time",
-     "doi": "https://doi.org/10.48550/arxiv.2612.05223"
-    }
-   ],
-   "paper2": [
-    {
-     "title": "One Editor, Many Edits: A Unified Training-Free Framework for Diverse Video Editing",
-     "doi": "https://doi.org/10.48550/arxiv.2609.04190"
-    },
-    {
-     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "doi": "https://doi.org/10.48550/arxiv.2610.04538"
-    },
-    {
-     "title": "KINESYS: Test-Time Adaptation for Reference-Based Effect Editing in Images",
-     "doi": "https://doi.org/10.48550/arxiv.2610.33292"
-    },
-    {
-     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
-     "doi": "https://doi.org/10.48550/arxiv.2611.05451"
-    },
-    {
-     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
-     "doi": "https://doi.org/10.48550/arxiv.2611.31471"
-    }
-   ],
-   "paper1": [
-    {
-     "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
-     "doi": "https://doi.org/10.48550/arxiv.2609.24972"
-    },
-    {
-     "title": "TSRBench: A Comprehensive Multi-task Multi-modal Time Series Reasoning Benchmark for Generalist Models",
-     "doi": "https://doi.org/10.48550/arxiv.2601.18744"
-    },
-    {
-     "title": "Frontier-Eng: Benchmarking Self-Evolving Agents on Real-World Engineering Tasks with Generative Optimization",
-     "doi": "https://doi.org/10.48550/arxiv.2604.12290"
-    },
-    {
-     "title": "StructureClaw: Traceable LLM Agents and an Executable Benchmark for Structural Engineering Workflows",
-     "doi": "https://doi.org/10.48550/arxiv.2607.14896"
-    },
-    {
-     "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
-     "doi": "https://doi.org/10.48550/arxiv.2611.18856"
-    },
-    {
-     "title": "OC-Distill: Ontology-aware Contrastive Learning with Cross-Modal Distillation for ICU Risk Prediction",
-     "doi": "https://doi.org/10.48550/arxiv.2604.16878"
-    },
-    {
-     "title": "VFEAgent: A Multimodal Agent Framework for End-to-End Automated Finite Element Analysis",
-     "doi": "https://doi.org/10.48550/arxiv.2605.28978"
-    },
-    {
-     "title": "Can It Actually Work? Synthesizing Functional CAD Mechanisms",
-     "doi": "https://doi.org/10.48550/arxiv.2610.26861"
-    },
-    {
-     "title": "Language models can notice an impossible engineering problem yet still report it as solved",
-     "doi": "https://doi.org/10.48550/arxiv.2610.06668"
-    },
-    {
-     "title": "Grounding LLMs in Scientific Discovery via Embodied Actions",
-     "doi": "https://doi.org/10.48550/arxiv.2602.20639"
-    },
-    {
-     "title": "FORGE: Fine-grained multimodal evaluation for manufacturing quality assurance",
-     "doi": "https://doi.org/10.18653/2026.findings-emnlp.888"
-    },
-    {
-     "title": "PACE-Bench: Benchmarking Physics Adaptation via Code Evolution in Dynamic Environments",
-     "doi": "https://doi.org/10.18653/2026.findings-emnlp.1674"
-    },
-    {
-     "title": "PLE: Physical-Engineering's Last Exam",
-     "doi": "https://doi.org/10.48550/arxiv.2610.30537"
-    },
-    {
-     "title": "RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop",
-     "doi": "https://doi.org/10.48550/arxiv.2611.23855"
-    },
-    {
-     "title": "Large language model assisted human-AI collaborative development of analytical inverse kinematics solvers for robot manipulators",
-     "doi": "https://doi.org/10.1016/j.mechmachtheory.2026.106392"
-    },
-    {
-     "title": "Engineering Reasoning and Instruction (ERI) benchmark: a large taxonomy-driven dataset for foundation models and agents",
-     "doi": "https://doi.org/10.1016/j.cie.2026.112333"
-    },
-    {
-     "title": "TSNBench: Benchmarking LLM Proficiency in Time-Sensitive Networking",
-     "doi": "https://doi.org/10.48550/arxiv.2605.09481"
-    },
-    {
-     "title": "Large Language Models and their awareness of mechanics and spatial geometry",
-     "doi": "https://doi.org/10.1016/j.cma.2026.119625"
-    },
-    {
-     "title": "FlowPilot: A Multi-Agent AI System for Continuous Flow Chemistry Process Design",
-     "doi": "https://doi.org/10.26434/chemrxiv.15003445/v1"
-    },
-    {
-     "title": "Benchmarking and Reasoning Distillation of Large Language Models for Feedback Controller Design in Complex Dynamical Systems",
-     "doi": "https://doi.org/10.48550/arxiv.2608.07004"
-    },
-    {
-     "title": "Vibe Building",
-     "doi": "https://doi.org/10.48550/arxiv.2610.08156"
-    },
-    {
-     "title": "Alleviating Overconfidence in Long-Tailed Time Series Classification with Hierarchical Reverse Distillation",
-     "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729952"
-    },
-    {
-     "title": "OWE-Bench: A long-horizon benchmark for measuring real-world engineering",
-     "doi": "https://doi.org/10.48550/arxiv.2611.30017"
-    },
-    {
-     "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
-     "doi": "https://doi.org/10.48550/arxiv.2612.06015"
-    },
-    {
-     "title": "AnalogSAGE: Self-evolving Analog Design Multi-Agents with Stratified Memory and Grounded Experience",
-     "doi": "https://doi.org/10.48550/arxiv.2512.22435"
-    },
-    {
-     "title": "Automating Automation: Large Language Models for Control Design [President’s Message]",
-     "doi": "https://doi.org/10.1109/mcs.2025.3629940"
-    },
-    {
-     "title": "Pattern-Guided Design Space Exploration for FPGA Accelerator Design",
-     "doi": "https://doi.org/10.48550/arxiv.2607.15068"
-    },
-    {
-     "title": "VEHBench: A Stage-Local Diagnostic Benchmark for LLM-Assisted Vibration Energy Harvester Design",
-     "doi": "https://doi.org/10.48550/arxiv.2607.18181"
-    },
-    {
-     "title": "Towards Optimizing LLM-based Sensor Data Processing: An Empirical Study of Evolutionary Algorithms",
-     "doi": "https://doi.org/10.1109/fmsys72110.2026.00019"
-    },
-    {
-     "title": "Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites: Integrating LLM-Driven Value Map Composition with Hierarchical Scene Graphs",
-     "doi": "https://doi.org/10.1061/9780784486979.022"
-    },
-    {
-     "title": "AIGC-Enabled Teaching Paradigm for Complex Engineering Problem-Solving in Rail Transit Signal and Control: Classroom Reconstruction Based on the DNA Framework",
-     "doi": "https://doi.org/10.1145/3828183.3828476"
-    },
-    {
-     "title": "NeutronGym: Physics-Graded Neutron Instrument Design for LLM Agents",
-     "doi": "https://doi.org/10.48550/arxiv.2610.03631"
-    },
-    {
-     "title": "FDE-Bench: Evaluating End-to-End Delivery from Underspecified Real-World Business Requests",
-     "doi": "https://doi.org/10.48550/arxiv.2610.14539"
-    },
-    {
-     "title": "Towards a Benchmark for Fire Safety Code Interpretation in the Hong Kong AEC Industry",
-     "doi": "https://doi.org/10.18653/2026.lt4cpr-1.1"
-    },
-    {
-     "title": "Nuha: Clean-Room Verification of the Reference Solutions of a Eurocode Structural Benchmark",
-     "doi": "https://doi.org/10.5281/zenodo.24281664"
-    },
-    {
-     "title": "IndustrialKnowEval: A Benchmark for Evaluating Multi-Level Industrial Knowledge in LLMs",
-     "doi": "https://doi.org/10.48550/arxiv.2611.20695"
-    },
-    {
-     "title": "Mechanistic Critics for Sample-Efficient NPU Design-Space Exploration",
-     "doi": "https://doi.org/10.48550/arxiv.2611.24733"
-    },
-    {
-     "title": "Agentic Aerospace Engineering Design Case Study Using GenAI Workbench",
-     "doi": "https://doi.org/10.48550/arxiv.2612.04639"
     }
    ]
   },
