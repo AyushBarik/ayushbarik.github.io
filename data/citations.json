@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "sources": [
   "gs",
   "s2"
  ],
  "totals": {
-  "citations": 57,
+  "citations": 60,
   "h": 3,
   "i10": 1
  },
@@ -31,13 +31,13 @@
    "combined": 7
   },
   "paper1": {
-   "gs": 20,
+   "gs": 23,
    "s2": 37,
-   "combined": 44
+   "combined": 47
   }
  },
  "gs_profile": {
-  "citations": 27,
+  "citations": 30,
   "h": 3,
   "i10": 1
  },
@@ -46,7 +46,7 @@
   "paper4": 0,
   "paper3": 3,
   "paper2": 4,
-  "paper1": 20
+  "paper1": 23
  },
  "lists": {
   "s2": {
@@ -343,6 +343,21 @@
     }
    ],
    "paper1": [
+    {
+     "title": "Decision Authority for LLM Agents from Design to Manufacture: A Per-Decision Framework Applied to Small Wind Turbine Blades",
+     "arxiv": null,
+     "doi": null
+    },
+    {
+     "title": "DesignBench",
+     "arxiv": null,
+     "doi": null
+    },
+    {
+     "title": "TAMER: A Taxonomy-Grounded Multi-Agent Framework for Translating Customer Needs Into Feasible Product Design Recommendations",
+     "arxiv": null,
+     "doi": null
+    },
     {
      "title": "PhysDesignBench: Can AI Agents Perform Real-World Physics Engineering Design?",
      "arxiv": "2611.40007",
