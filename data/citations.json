@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "sources": [
   "gs",
   "s2"
  ],
  "totals": {
-  "citations": 60,
+  "citations": 62,
   "h": 3,
   "i10": 1
  },
@@ -27,13 +27,13 @@
   },
   "paper2": {
    "gs": 4,
-   "s2": 7,
-   "combined": 7
+   "s2": 8,
+   "combined": 8
   },
   "paper1": {
    "gs": 23,
-   "s2": 37,
-   "combined": 47
+   "s2": 38,
+   "combined": 48
   }
  },
  "gs_profile": {
@@ -76,6 +76,11 @@
     }
    ],
    "paper2": [
+    {
+     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
+     "doi": null,
+     "arxiv": "2612.24868"
+    },
     {
      "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
      "doi": null,
@@ -192,6 +197,11 @@
      "title": "SimuVerity: Benchmarking Agents for Engineering-Grade Simulink Model Generation",
      "doi": "10.48550/arXiv.2610.02304",
      "arxiv": "2610.02304"
+    },
+    {
+     "title": "EngiWorld: What Can Frontier Agents Deliver in Professional Engineering Environments?",
+     "doi": "10.48550/arXiv.2609.37686",
+     "arxiv": "2609.37686"
     },
     {
      "title": "Open-Vocabulary, Context-Aware Robot Navigation on Construction Sites: Integrating LLM-Driven Value Map Composition with Hierarchical Scene Graphs",
