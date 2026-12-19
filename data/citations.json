@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-19",
  "sources": [
   "gs",
   "s2"
@@ -26,7 +26,7 @@
    "combined": 5
   },
   "paper2": {
-   "gs": 4,
+   "gs": 5,
    "s2": 8,
    "combined": 8
   },
@@ -37,7 +37,7 @@
   }
  },
  "gs_profile": {
-  "citations": 30,
+  "citations": 31,
   "h": 3,
   "i10": 1
  },
@@ -45,8 +45,8 @@
   "paper6": 0,
   "paper4": 0,
   "paper3": 3,
-  "paper2": 4,
-  "paper1": 23
+  "paper1": 23,
+  "paper2": 5
  },
  "lists": {
   "s2": {
@@ -330,28 +330,6 @@
      "doi": null
     }
    ],
-   "paper2": [
-    {
-     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
-     "arxiv": "2610.02201",
-     "doi": null
-    },
-    {
-     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
-     "arxiv": "2611.31471",
-     "doi": null
-    },
-    {
-     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
-     "arxiv": "2611.05451",
-     "doi": null
-    },
-    {
-     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "arxiv": "2610.04538",
-     "doi": null
-    }
-   ],
    "paper1": [
     {
      "title": "Decision Authority for LLM Agents from Design to Manufacture: A Per-Decision Framework Applied to Small Wind Turbine Blades",
@@ -466,6 +444,33 @@
     {
      "title": "Safety in Controls",
      "arxiv": null,
+     "doi": null
+    }
+   ],
+   "paper2": [
+    {
+     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
+     "arxiv": "2612.24868",
+     "doi": null
+    },
+    {
+     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
+     "arxiv": "2610.02201",
+     "doi": null
+    },
+    {
+     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
+     "arxiv": "2611.31471",
+     "doi": null
+    },
+    {
+     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
+     "arxiv": "2611.05451",
+     "doi": null
+    },
+    {
+     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
+     "arxiv": "2610.04538",
      "doi": null
     }
    ]
