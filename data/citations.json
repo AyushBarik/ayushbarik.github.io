@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "sources": [
   "gs",
   "s2"
  ],
  "totals": {
-  "citations": 62,
+  "citations": 63,
   "h": 3,
   "i10": 1
  },
@@ -31,13 +31,13 @@
    "combined": 8
   },
   "paper1": {
-   "gs": 23,
+   "gs": 24,
    "s2": 38,
-   "combined": 48
+   "combined": 49
   }
  },
  "gs_profile": {
-  "citations": 31,
+  "citations": 32,
   "h": 3,
   "i10": 1
  },
@@ -45,8 +45,8 @@
   "paper6": 0,
   "paper4": 0,
   "paper3": 3,
-  "paper1": 23,
-  "paper2": 5
+  "paper2": 5,
+  "paper1": 24
  },
  "lists": {
   "s2": {
@@ -78,7 +78,7 @@
    "paper2": [
     {
      "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
-     "doi": null,
+     "doi": "10.48550/arxiv.2612.24868",
      "arxiv": "2612.24868"
     },
     {
@@ -330,7 +330,39 @@
      "doi": null
     }
    ],
+   "paper2": [
+    {
+     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
+     "arxiv": "2612.24868",
+     "doi": null
+    },
+    {
+     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
+     "arxiv": "2610.02201",
+     "doi": null
+    },
+    {
+     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
+     "arxiv": "2611.31471",
+     "doi": null
+    },
+    {
+     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
+     "arxiv": "2611.05451",
+     "doi": null
+    },
+    {
+     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
+     "arxiv": "2610.04538",
+     "doi": null
+    }
+   ],
    "paper1": [
+    {
+     "title": "AI-driven approaches for sustainable product design",
+     "arxiv": null,
+     "doi": null
+    },
     {
      "title": "Decision Authority for LLM Agents from Design to Manufacture: A Per-Decision Framework Applied to Small Wind Turbine Blades",
      "arxiv": null,
@@ -444,33 +476,6 @@
     {
      "title": "Safety in Controls",
      "arxiv": null,
-     "doi": null
-    }
-   ],
-   "paper2": [
-    {
-     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
-     "arxiv": "2612.24868",
-     "doi": null
-    },
-    {
-     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
-     "arxiv": "2610.02201",
-     "doi": null
-    },
-    {
-     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
-     "arxiv": "2611.31471",
-     "doi": null
-    },
-    {
-     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
-     "arxiv": "2611.05451",
-     "doi": null
-    },
-    {
-     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "arxiv": "2610.04538",
      "doi": null
     }
    ]
