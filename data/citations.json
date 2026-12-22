@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-22",
  "sources": [
   "gs",
   "s2"
  ],
  "totals": {
-  "citations": 63,
+  "citations": 64,
   "h": 3,
   "i10": 1
  },
@@ -26,9 +26,9 @@
    "combined": 5
   },
   "paper2": {
-   "gs": 5,
+   "gs": 6,
    "s2": 8,
-   "combined": 8
+   "combined": 9
   },
   "paper1": {
    "gs": 24,
@@ -37,7 +37,7 @@
   }
  },
  "gs_profile": {
-  "citations": 32,
+  "citations": 33,
   "h": 3,
   "i10": 1
  },
@@ -45,8 +45,8 @@
   "paper6": 0,
   "paper4": 0,
   "paper3": 3,
-  "paper2": 5,
-  "paper1": 24
+  "paper1": 24,
+  "paper2": 6
  },
  "lists": {
   "s2": {
@@ -330,33 +330,6 @@
      "doi": null
     }
    ],
-   "paper2": [
-    {
-     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
-     "arxiv": "2612.24868",
-     "doi": null
-    },
-    {
-     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
-     "arxiv": "2610.02201",
-     "doi": null
-    },
-    {
-     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
-     "arxiv": "2611.31471",
-     "doi": null
-    },
-    {
-     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
-     "arxiv": "2611.05451",
-     "doi": null
-    },
-    {
-     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
-     "arxiv": "2610.04538",
-     "doi": null
-    }
-   ],
    "paper1": [
     {
      "title": "AI-driven approaches for sustainable product design",
@@ -476,6 +449,38 @@
     {
      "title": "Safety in Controls",
      "arxiv": null,
+     "doi": null
+    }
+   ],
+   "paper2": [
+    {
+     "title": "Identity Refinement without Re-Editing: Training-Free Enhancement of Identity Fidelity",
+     "arxiv": null,
+     "doi": null
+    },
+    {
+     "title": "RePair: Mining Multi-Directional Regional Preferences from Imperfect Pairs",
+     "arxiv": "2612.24868",
+     "doi": null
+    },
+    {
+     "title": "SILSA: Sliding-Window Slice Latents for Topology-Preserving High-Resolution 3D Generation",
+     "arxiv": "2610.02201",
+     "doi": null
+    },
+    {
+     "title": "PromptSMC: Enabling Particle Exploration in Flow Matching via LLM-Based Prompt Rejuvenation",
+     "arxiv": "2611.31471",
+     "doi": null
+    },
+    {
+     "title": "From Tokens to Trajectories: Parameter-Efficient Continuous Adaptation of Unified Multimodal Models",
+     "arxiv": "2611.05451",
+     "doi": null
+    },
+    {
+     "title": "FASTER: Fast Adjoint Stochastic Transport for Endpoint Refinement in Reward-Guided Image Editing",
+     "arxiv": "2610.04538",
      "doi": null
     }
    ]
