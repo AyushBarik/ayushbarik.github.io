@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "sources": [
   "gs",
   "s2"
@@ -21,7 +21,7 @@
    "combined": 1
   },
   "paper3": {
-   "gs": 3,
+   "gs": 4,
    "s2": 4,
    "combined": 6
   },
@@ -37,16 +37,16 @@
   }
  },
  "gs_profile": {
-  "citations": 33,
+  "citations": 34,
   "h": 3,
   "i10": 1
  },
  "gs_cited_by": {
   "paper6": 0,
   "paper4": 0,
-  "paper3": 3,
   "paper2": 6,
-  "paper1": 24
+  "paper1": 24,
+  "paper3": 4
  },
  "lists": {
   "s2": {
@@ -318,23 +318,6 @@
   "gs": {
    "paper6": [],
    "paper4": [],
-   "paper3": [
-    {
-     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
-     "arxiv": "2611.40667",
-     "doi": null
-    },
-    {
-     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
-     "arxiv": "2609.20723",
-     "doi": null
-    },
-    {
-     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
-     "arxiv": null,
-     "doi": null
-    }
-   ],
    "paper2": [
     {
      "title": "Identity Refinement without Re-Editing: Training-Free Enhancement of Identity Fidelity",
@@ -485,6 +468,28 @@
     },
     {
      "title": "Safety in Controls",
+     "arxiv": null,
+     "doi": null
+    }
+   ],
+   "paper3": [
+    {
+     "title": "Rosace: Serving Many Few-Step Diffusion Models for Image Generation and Editing",
+     "arxiv": "2612.32299",
+     "doi": null
+    },
+    {
+     "title": "Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution",
+     "arxiv": "2611.40667",
+     "doi": null
+    },
+    {
+     "title": "PixelFlow: Token-Level Workload Management for Efficient Distributed DiT Serving",
+     "arxiv": "2609.20723",
+     "doi": null
+    },
+    {
+     "title": "Budget-Constrained Preemptive Scheduling of Agentic Video Generation Pipelines with Resumable Stages",
      "arxiv": null,
      "doi": null
     }
